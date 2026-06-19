@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-05-30T01:21:52.605369",
+  "embedding_method": "node2vec_lib",
+  "config": {
+    "method": "node2vec_lib",
+    "dim": 64,
+    "num_walks": 10,
+    "walk_length": 30,
+    "p": 1.0,
+    "q": 0.5,
+    "window": 10,
+    "epochs": 20
+  },
+  "statistics": {
+    "total_nodes": 51375,
+    "embedding_dim": 64,
+    "fused_dim": 67,
+    "company_count": 8128
+  }
+}

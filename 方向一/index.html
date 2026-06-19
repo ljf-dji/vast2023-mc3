@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向一 · 图拓扑结构分析</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif; background: #f1f5f9; color: #1e293b; }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 52px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+.topbar h1 { font-size: 16px; font-weight: 700; } .topbar h1 em { font-style: normal; color: #1e40af; }
+.topbar .ctl { display: flex; gap: 12px; align-items: center; }
+.topbar select { padding: 6px 28px 6px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #1e293b; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.topbar .lbl { font-size: 13px; color: #64748b; }
+.page { max-width: 1200px; margin: 0 auto; padding: 0 32px 60px; }
+.hero { display: flex; gap: 16px; padding: 28px 0 12px; }
+.card { flex: 1; background: #ffffff; border-radius: 12px; padding: 18px 22px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.card .num { font-size: 28px; font-weight: 800; } .card .lbl { font-size: 13px; color: #64748b; margin-top: 2px; } .card .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.c-blue { color: #1e40af; } .c-red { color: #dc2626; } .c-green { color: #059669; } .c-amber { color: #d97706; }
+.section { background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; overflow: hidden; }
+.sec-hd { padding: 18px 24px 0; display: flex; align-items: baseline; gap: 12px; }
+.sec-hd h2 { font-size: 17px; font-weight: 700; color: #1e293b; } .sec-hd .desc { font-size: 13px; color: #94a3b8; }
+.chart-body { padding: 8px 16px 12px; }
+.cv { width: 100%; height: 480px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.two-col .section { margin-bottom: 0; }
+.footer { text-align: center; padding: 24px 0 40px; font-size: 13px; color: #94a3b8; }
+#status { padding: 10px 24px; font-size: 13px; color: #64748b; }
+#status .ok { color: #059669; } #status .err { color: #dc2626; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .hero { flex-wrap: wrap; } .card { min-width: 140px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>📐 方向一 · <em>图拓扑结构分析</em></h1>
+  <div class="ctl">
+    <span class="lbl">国家</span><select id="f-cc"><option value="all">全部</option></select>
+    <span class="lbl">异常≥</span><select id="f-sc"><option value="1" selected>1</option><option value="2">2</option><option value="0">全部</option></select>
+  </div>
+</div>
+
+<div class="page">
+  <div id="status">加载中...</div>
+  <div class="hero" id="hero"></div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>🏢 异常公司：控制能力 vs 集团规模</h2><span class="desc">X=出度(控制人数) · Y=集团节点数（对数刻度）</span></div>
+    <div class="chart-body"><div id="c0" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>👤 异常实控人：被控程度 vs 集团规模</h2><span class="desc">X=入度(被控公司数) · Y=集团节点数（对数刻度）</span></div>
+    <div class="chart-body"><div id="c1" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>🌍 异常节点国家分布</h2><span class="desc">Top 20 国家 · X轴节点数（对数刻度）</span></div>
+    <div class="chart-body"><div id="c2" class="cv"></div></div>
+  </div>
+</div>
+
+<script>
+var allData = [];
+
+function statusOk(msg) {
+  document.getElementById('status').innerHTML = '<span class="ok">✓</span> ' + msg;
+}
+function statusErr(msg) {
+  document.getElementById('status').innerHTML = '<span class="err">✗ ' + msg + '</span> 请打开浏览器控制台(F12)查看详细错误';
+}
+
+async function main() {
+  try {
+    statusOk('正在加载数据...');
+    var r = await fetch('output/topo_data.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    allData = await r.json();
+    statusOk('数据加载成功: ' + allData.length.toLocaleString() + ' 条');
+  } catch (e) {
+    statusErr('数据加载失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  try {
+    var countries = {};
+    var byType = {};
+    allData.forEach(function(n) {
+      if (n.cc && n.cc !== '?') countries[n.cc] = (countries[n.cc] || 0) + 1;
+      byType[n.type] = (byType[n.type] || 0) + 1;
+    });
+    var anom = allData.filter(function(n) { return n.af; }).length;
+    var wccSet = new Set();
+    allData.forEach(function(n) { if (n.wcc > 0) wccSet.add(n.wcc); });
+    var maxWsz = 0;
+    allData.forEach(function(n) { if (n.wsz > maxWsz) maxWsz = n.wsz; });
+
+    document.getElementById('hero').innerHTML =
+      '<div class="card"><div class="num c-blue">' + allData.length + '</div><div class="lbl">总节点数</div></div>' +
+      '<div class="card"><div class="num c-red">' + anom + '</div><div class="lbl">异常节点</div></div>' +
+      '<div class="card"><div class="num c-green">' + (byType.Company||0) + '</div><div class="lbl">公司</div></div>' +
+      '<div class="card"><div class="num c-amber">' + wccSet.size + '</div><div class="lbl">独立集团</div></div>';
+
+    var sel = document.getElementById('f-cc');
+    Object.entries(countries).filter(function(e){return e[1]>=5}).sort(function(a,b){return b[1]-a[1]}).forEach(function(e){
+      var o = document.createElement('option'); o.value = e[0]; o.textContent = e[0] + ' (' + e[1] + ')'; sel.appendChild(o);
+    });
+
+    statusOk('初始化中...');
+  } catch (e) {
+    statusErr('数据处理失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  try {
+    var d0 = document.getElementById('c0');
+    var d1 = document.getElementById('c1');
+    var d2 = document.getElementById('c2');
+    if (!d0 || !d1 || !d2) throw new Error('missing DOM');
+
+    var ch0 = echarts.init(d0);
+    var ch1 = echarts.init(d1);
+    var ch2 = echarts.init(d2);
+
+    window.addEventListener('resize', function() { ch0.resize(); ch1.resize(); ch2.resize(); });
+
+    statusOk('ECharts 初始化完成，渲染中...');
+  } catch (e) {
+    statusErr('ECharts 初始化失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  var COLS = { Company: '#60a5fa', Person: '#34d399', 'Beneficial Owner': '#a78bfa', 'Company Contacts': '#fbbf24', 'Unknown Org': '#64748b' };
+
+  function filtered() {
+    var cc = document.getElementById('f-cc').value;
+    var sc = +document.getElementById('f-sc').value;
+    return allData.filter(function(n) {
+      if (cc !== 'all' && n.cc !== cc) return false;
+      return n.as >= sc;
+    });
+  }
+
+  function pick(arr, maxAnom) {
+    var anom = arr.filter(function(n){return n.af}).sort(function(a,b){return b.as-a.as}).slice(0, maxAnom);
+    return anom;
+  }
+
+  function toData(nodes, xf, yf) {
+    var data = [];
+    nodes.forEach(function(n) {
+      var lx = Math.log10((n[xf] || 0) + 1) + (Math.random() - 0.5) * 0.06;
+      var ly = Math.log10((n[yf] || 1) + 0) + (Math.random() - 0.5) * 0.06;
+      data.push({
+        value: [lx, ly, n.id, n],
+        symbolSize: n.af ? 9 : 5,
+        itemStyle: {
+          color: n.af ? '#f87171' : (COLS[n.type] || '#94a3b8'),
+          opacity: n.af ? 0.95 : 0.45,
+        },
+      });
+    });
+    return data;
+  }
+
+  var LINE_COLOR = '#1e293b';
+
+  function refresh() {
+    try {
+      var nodes = filtered();
+      var coData = toData(pick(nodes.filter(function(n){return n.type==='Company'}), 200), 'out', 'wsz');
+      var peData = toData(pick(nodes.filter(function(n){return n.type==='Person'}), 200), 'ind', 'wsz');
+
+      ch0.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {
+          trigger: 'item',
+          formatter: function(p) {
+            var n = p.value[3];
+            return '<b>' + n.id + '</b><br/>' + n.cc + ' · ' + n.type + '<br/>出度 ' + n.out + ' | 入度 ' + n.ind + '<br/>集团 ' + n.wsz + ' 节点 | 评分 <b style="color:#f87171">' + n.as + '</b>';
+          }
+        },
+        toolbox: {
+          right: 55, top: -5,
+          feature: { restore: { title: '重置缩放' } }
+        },
+        dataZoom: [
+          { type: 'inside', xAxisIndex: 0, filterMode: 'filter' },
+          { type: 'inside', yAxisIndex: 0, filterMode: 'filter' },
+          { type: 'slider', xAxisIndex: 0, bottom: 22, height: 14, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', fillerColor: 'rgba(30,64,175,0.15)', handleStyle: { color: '#1e40af' }, textStyle: { color: '#94a3b8', fontSize: 9 } },
+          { type: 'slider', yAxisIndex: 0, right: 20, width: 12, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', fillerColor: 'rgba(30,64,175,0.15)', handleStyle: { color: '#1e40af' }, textStyle: { color: '#94a3b8', fontSize: 9 } },
+        ],
+        grid: { left: 75, right: 55, top: 36, bottom: 85 },
+        xAxis: { type: 'value', name: '出度（对数刻度）', nameLocation: 'middle', nameGap: 28, 
+          axisLabel: { color: '#64748b', fontSize: 10, formatter: function(v){ return Math.round(Math.pow(10,v)-1); } },
+          splitLine: { lineStyle: { color: LINE_COLOR } }, min: -0.05 },
+        yAxis: { type: 'value', name: '集团规模（对数刻度）', nameLocation: 'middle', nameGap: 45,
+          nameTextStyle: { padding: [0, 0, 0, 50] }, 
+          axisLabel: { color: '#64748b', fontSize: 10, formatter: function(v){ return Math.round(Math.pow(10,v)); } },
+          splitLine: { lineStyle: { color: LINE_COLOR } }, min: -0.05 },
+        series: [{ type: 'scatter', data: coData }],
+      });
+
+      ch1.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {
+          trigger: 'item',
+          formatter: function(p) {
+            var n = p.value[3];
+            return '<b>' + n.id + '</b><br/>' + n.cc + ' · ' + n.type + '<br/>入度 ' + n.ind + ' | 集团 ' + n.wsz + ' 节点';
+          }
+        },
+        toolbox: {
+          right: 55, top: 5,
+          feature: { restore: { title: '重置缩放' } }
+        },
+        dataZoom: [
+          { type: 'inside', xAxisIndex: 0, filterMode: 'filter' },
+          { type: 'inside', yAxisIndex: 0, filterMode: 'filter' },
+          { type: 'slider', xAxisIndex: 0, bottom: 22, height: 14, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', fillerColor: 'rgba(30,64,175,0.15)', handleStyle: { color: '#1e40af' }, textStyle: { color: '#94a3b8', fontSize: 9 } }, 
+          { type: 'slider', yAxisIndex: 0, right: 20, width: 12, borderColor: '#cbd5e1', backgroundColor: '#f8fafc', fillerColor: 'rgba(30,64,175,0.15)', handleStyle: { color: '#1e40af' }, textStyle: { color: '#94a3b8', fontSize: 9 } }
+        ],
+        grid: { left: 75, right: 55, top: 46, bottom: 85 }, 
+        xAxis: { type: 'value', name: '入度（对数刻度）', nameLocation: 'middle', nameGap: 28, 
+          axisLabel: { color: '#64748b', fontSize: 10, formatter: function(v){ return Math.round(Math.pow(10,v)-1); } },
+          splitLine: { lineStyle: { color: LINE_COLOR } }, min: -0.05 },
+        yAxis: { type: 'value', name: '集团规模（对数刻度）', nameLocation: 'middle', nameGap: 45,
+          axisLabel: { color: '#64748b', fontSize: 10, formatter: function(v){ return Math.round(Math.pow(10,v)); } },
+          splitLine: { lineStyle: { color: LINE_COLOR } }, min: -0.05 },
+        series: [{ type: 'scatter', data: peData }],
+      });
+
+      var byCc = {};
+      allData.filter(function(n){return n.af}).forEach(function(n) {
+        var c = n.cc === '?' ? 'Unknown' : n.cc;
+        byCc[c] = (byCc[c] || 0) + 1;
+      });
+      var list = Object.entries(byCc).sort(function(a,b){return b[1]-a[1]}).slice(0,20).reverse();
+
+      ch2.setOption({
+        backgroundColor: 'transparent',
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        grid: { left: 110, right: 50, top: 10, bottom: 20 },
+        xAxis: { 
+          type: 'log', 
+          logBase: 10, 
+          axisLabel: { color: '#64748b', fontSize: 10 }, 
+          splitLine: { lineStyle: { color: LINE_COLOR } } 
+        },
+        yAxis: { type: 'category', data: list.map(function(x){return x[0]}), axisLabel: { color: '#64748b', fontSize: 11 } },
+        series: [
+          { type: 'bar', barWidth: 16, data: list.map(function(x){return {value: x[1], itemStyle: {color: '#f87171', borderRadius: [0,4,4,0]}}}), label: { show: true, position: 'right', fontSize: 10, color: '#f87171' } },
+        ],
+      });
+
+      statusOk('渲染完成: Company=' + coData.length + ' Person=' + peData.length + ' 个点');
+    } catch (e) {
+      statusErr('渲染失败: ' + e.message);
+      console.error(e);
+    }
+  }
+
+  document.getElementById('f-cc').addEventListener('change', refresh);
+  document.getElementById('f-sc').addEventListener('change', refresh);
+
+  refresh();
+  statusOk('页面就绪');
+}
+
+main().catch(function(e) {
+  statusErr('致命错误: ' + e.message);
+  console.error(e);
+});
+</script>
+</body>
+</html>

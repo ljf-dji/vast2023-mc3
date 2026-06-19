@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向四 · 图嵌入表示</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif; background: #f1f5f9; color: #1e293b; }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 52px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+.topbar h1 { font-size: 16px; font-weight: 700; } .topbar h1 em { font-style: normal; color: #1e40af; }
+.topbar .ctl { display: flex; gap: 12px; align-items: center; }
+.topbar select { padding: 6px 28px 6px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #1e293b; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.topbar .lbl { font-size: 13px; color: #64748b; }
+.page { max-width: 1200px; margin: 0 auto; padding: 0 32px 60px; }
+.hero { display: flex; gap: 16px; padding: 28px 0 12px; }
+.card { flex: 1; background: #ffffff; border-radius: 12px; padding: 18px 22px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.card .num { font-size: 28px; font-weight: 800; } .card .lbl { font-size: 13px; color: #64748b; margin-top: 2px; } .card .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.c-blue { color: #1e40af; } .c-red { color: #dc2626; } .c-green { color: #059669; } .c-amber { color: #d97706; }
+.section { background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; overflow: hidden; }
+.sec-hd { padding: 18px 24px 0; display: flex; align-items: baseline; gap: 12px; }
+.sec-hd h2 { font-size: 17px; font-weight: 700; color: #1e293b; } .sec-hd .desc { font-size: 13px; color: #94a3b8; }
+.chart-body { padding: 8px 16px 12px; }
+.cv { width: 100%; height: 480px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.two-col .section { margin-bottom: 0; }
+.footer { text-align: center; padding: 24px 0 40px; font-size: 13px; color: #94a3b8; }
+#status { padding: 10px 24px; font-size: 13px; color: #64748b; }
+#status .ok { color: #059669; } #status .err { color: #dc2626; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .hero { flex-wrap: wrap; } .card { min-width: 140px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>📊 方向四 · <em>图嵌入表示</em></h1>
+  <div class="ctl">
+    <span class="lbl">实体类型</span><select id="f-type"><option value="all">全部</option></select>
+    <span class="lbl">国家</span><select id="f-country"><option value="all">全部</option></select>
+  </div>
+</div>
+
+<div class="page">
+  <div id="status">加载中...</div>
+  <div class="hero" id="hero"></div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>📊 嵌入维度统计</h2><span class="desc">各维度值分布（前10维）</span></div>
+    <div class="chart-body"><div id="c0" class="cv"></div></div>
+  </div>
+
+  <div class="two-col">
+    <div class="section">
+      <div class="sec-hd"><h2>🏷️ 按类型分布</h2><span class="desc">嵌入实体的类型统计</span></div>
+      <div class="chart-body"><div id="c1" class="cv"></div></div>
+    </div>
+    <div class="section">
+      <div class="sec-hd"><h2>🌍 按国家分布</h2><span class="desc">嵌入实体的国家统计（对数刻度）</span></div>
+      <div class="chart-body"><div id="c2" class="cv"></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>📈 向量范数分布</h2><span class="desc">嵌入向量的 L2 范数分布（对数刻度）</span></div>
+    <div class="chart-body"><div id="c3" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>🎯 节点间余弦相似度分布</h2><span class="desc">按同类型 / 跨类型对比（基于全量数据采样）</span></div>
+    <div class="chart-body"><div id="c4" class="cv"></div></div>
+  </div>
+</div>
+
+<script>
+var embeddingInfo = null;
+var embeddingData = [];
+var ch0, ch1, ch2, ch3, ch4;
+var cosChartCache = null;
+
+function statusOk(msg) {
+  document.getElementById('status').innerHTML = '<span class="ok">✓</span> ' + msg;
+}
+function statusErr(msg) {
+  document.getElementById('status').innerHTML = '<span class="err">✗</span> ' + msg + ' 请打开浏览器控制台查看详细错误';
+}
+
+function getColorByType(type) {
+  var colors = {
+    'Company': '#60a5fa',
+    'Person': '#34d399',
+    'Beneficial Owner': '#a78bfa',
+    'Company Contacts': '#fbbf24',
+    'Unknown Org': '#64748b',
+    'Unknown': '#64748b'
+  };
+  return colors[type] || '#64748b';
+}
+
+function buildEmbeddingVectors(rows) {
+  statusOk('正在构建嵌入向量 (' + rows.length.toLocaleString() + ' 个节点)...');
+  var count = 0;
+  var EMBDIM = 64;
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    var vec = new Float32Array(EMBDIM);
+    for (var i = 0; i < EMBDIM; i++) {
+      vec[i] = row['emb_' + i] || 0;
+    }
+    row._vec = vec;
+    var sum = 0;
+    for (var i = 0; i < EMBDIM; i++) {
+      sum += vec[i] * vec[i];
+    }
+    row._norm = Math.sqrt(sum);
+    count++;
+  }
+  statusOk('嵌入向量构建完成: ' + count.toLocaleString() + ' 个节点');
+}
+
+function computeCosineChart(rows) {
+  statusOk('正在计算余弦相似度分布...');
+  var cosSameType = [];
+  var cosCrossType = [];
+  var pairMax = 500;
+
+  if (rows.length < 2) {
+    cosChartCache = null;
+    return;
+  }
+
+  var indices = [];
+  for (var i = 0; i < rows.length; i++) indices.push(i);
+  for (var i = indices.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = indices[i]; indices[i] = indices[j]; indices[j] = tmp;
+  }
+  var sampled = Math.min(1000, rows.length);
+  var pick = indices.slice(0, sampled);
+
+  var totalPairs = 0;
+  for (var i = 0; i < pick.length && totalPairs < pairMax; i++) {
+    for (var j2 = i + 1; j2 < pick.length && totalPairs < pairMax; j2++) {
+      var nodeA = rows[pick[i]];
+      var nodeB = rows[pick[j2]];
+      var typeA = nodeA.primary_type || 'Unknown';
+      var typeB = nodeB.primary_type || 'Unknown';
+      var va = nodeA._vec;
+      var vb = nodeB._vec;
+      var dot = 0;
+      var EMBDIM = 64;
+      for (var d = 0; d < EMBDIM; d++) {
+        dot += va[d] * vb[d];
+      }
+      var sim = (nodeA._norm === 0 || nodeB._norm === 0) ? 0 : dot / (nodeA._norm * nodeB._norm);
+      if (typeA === typeB) {
+        cosSameType.push(sim);
+      } else {
+        cosCrossType.push(sim);
+      }
+      totalPairs++;
+    }
+  }
+
+  var binStep = 0.05;
+  var allCos = cosSameType.concat(cosCrossType);
+  var cosLabels = [];
+  if (allCos.length > 0) {
+    var minCos = Math.floor(Math.min.apply(null, allCos) / binStep) * binStep;
+    var maxCos = Math.ceil(Math.max.apply(null, allCos) / binStep) * binStep;
+    for (var k = minCos; k < maxCos; k += binStep) {
+      cosLabels.push(k.toFixed(2) + ' ~ ' + (k + binStep).toFixed(2));
+    }
+  }
+
+  function makeBinCounts(sims) {
+    var bins = {};
+    for (var i = 0; i < sims.length; i++) {
+      var b = Math.floor(sims[i] / binStep) * binStep;
+      bins[b] = (bins[b] || 0) + 1;
+    }
+    var result = [];
+    for (var i = 0; i < cosLabels.length; i++) {
+      var key = parseFloat(cosLabels[i].split(' ~')[0]);
+      result.push(bins[key] || 0);
+    }
+    return result;
+  }
+
+  cosChartCache = {
+    cosLabels: cosLabels,
+    sameTypeCounts: makeBinCounts(cosSameType),
+    crossTypeCounts: makeBinCounts(cosCrossType)
+  };
+
+  statusOk('余弦相似度计算完成');
+}
+
+function renderCosChart() {
+  if (!cosChartCache || !ch4) return;
+  var cache = cosChartCache;
+  ch4.setOption({
+    backgroundColor: 'transparent',
+    tooltip: { trigger: 'axis' },
+    legend: { top: 5, textStyle: { color: '#64748b', fontSize: 11 } },
+    grid: { left: 70, right: 40, top: 50, bottom: 75 },
+    xAxis: {
+      type: 'category',
+      data: cache.cosLabels,
+      name: '余弦相似度',
+      nameLocation: 'middle',
+      nameGap: 55,
+      axisLabel: { color: '#64748b', fontSize: 10, rotate: 45 },
+      splitLine: { lineStyle: { color: '#e2e8f0' } }
+    },
+    yAxis: {
+      type: 'value',
+      name: '节点对数',
+      nameLocation: 'middle',
+      nameGap: 55,
+      axisLabel: { color: '#64748b', fontSize: 10 },
+      splitLine: { lineStyle: { color: '#e2e8f0' } }
+    },
+    series: [
+      {
+        name: '同类型对',
+        type: 'bar',
+        data: cache.sameTypeCounts,
+        itemStyle: { color: '#f59e0b', borderRadius: [4, 4, 0, 0] }
+      },
+      {
+        name: '跨类型对',
+        type: 'bar',
+        data: cache.crossTypeCounts,
+        itemStyle: { color: '#60a5fa', borderRadius: [4, 4, 0, 0] }
+      }
+    ]
+  });
+}
+
+async function main() {
+  try {
+    statusOk('正在加载数据...');
+    var infoRes = await fetch('output/embedding_info.json');
+    embeddingInfo = await infoRes.json();
+
+    statusOk('正在下载嵌入数据 (约38MB)...');
+    var csvRes = await fetch('output/node_embeddings.csv');
+    var csvText = await csvRes.text();
+
+    statusOk('正在解析CSV...');
+    var parsedCsv = Papa.parse(csvText, { header: true, dynamicTyping: true });
+    embeddingData = parsedCsv.data.filter(function(row) { return row.node_id; });
+
+    statusOk('数据加载成功: ' + embeddingData.length.toLocaleString() + ' 个节点嵌入');
+  } catch (e) {
+    statusErr('数据加载失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  try {
+    buildEmbeddingVectors(embeddingData);
+
+    var typeSet = new Set();
+    var countrySet = new Set();
+    for (var i = 0; i < embeddingData.length; i++) {
+      var row = embeddingData[i];
+      if (row.primary_type) typeSet.add(row.primary_type);
+      if (row.country) countrySet.add(row.country);
+    }
+
+    var typeSel = document.getElementById('f-type');
+    var typesArr = Array.from(typeSet).sort();
+    for (var i = 0; i < typesArr.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = typesArr[i];
+      opt.textContent = typesArr[i];
+      typeSel.appendChild(opt);
+    }
+
+    var countrySel = document.getElementById('f-country');
+    var countriesArr = Array.from(countrySet).sort();
+    for (var i = 0; i < countriesArr.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = countriesArr[i];
+      opt.textContent = countriesArr[i];
+      countrySel.appendChild(opt);
+    }
+
+    updateHero();
+
+    ch0 = echarts.init(document.getElementById('c0'));
+    ch1 = echarts.init(document.getElementById('c1'));
+    ch2 = echarts.init(document.getElementById('c2'));
+    ch3 = echarts.init(document.getElementById('c3'));
+    ch4 = echarts.init(document.getElementById('c4'));
+
+    window.addEventListener('resize', function() {
+      ch0.resize(); ch1.resize(); ch2.resize(); ch3.resize(); ch4.resize();
+    });
+
+    computeCosineChart(embeddingData);
+
+    document.getElementById('f-type').addEventListener('change', refresh);
+    document.getElementById('f-country').addEventListener('change', refresh);
+
+    statusOk('ECharts 初始化完成');
+    refresh();
+    renderCosChart();
+  } catch (e) {
+    statusErr('处理失败: ' + e.message);
+    console.error(e);
+  }
+}
+
+function updateHero() {
+  if (!embeddingInfo) return;
+  var s = embeddingInfo.statistics;
+  var heroDiv = document.getElementById('hero');
+  heroDiv.innerHTML =
+    '<div class="card"><div class="num c-blue">' + s.total_nodes + '</div><div class="lbl">总嵌入节点数</div></div>' +
+    '<div class="card"><div class="num c-green">' + s.embedding_dim + '</div><div class="lbl">嵌入维度</div></div>' +
+    '<div class="card"><div class="num c-amber">' + s.company_count + '</div><div class="lbl">公司实体</div></div>' +
+    '<div class="card"><div class="num c-red">' + s.fused_dim + '</div><div class="lbl">融合特征维度</div></div>';
+}
+
+function filtered() {
+  var typeFilter = document.getElementById('f-type').value;
+  var countryFilter = document.getElementById('f-country').value;
+  return embeddingData.filter(function(row) {
+    if (typeFilter !== 'all' && row.primary_type !== typeFilter) return false;
+    if (countryFilter !== 'all' && row.country !== countryFilter) return false;
+    return true;
+  });
+}
+
+function refresh() {
+  try {
+    var data = filtered();
+
+    var EMB = 10;
+    var dimData = [];
+    for (var i = 0; i < EMB; i++) {
+      var key = 'emb_' + i;
+      var vals = [];
+      for (var r = 0; r < data.length; r++) {
+        var v = data[r][key];
+        if (v !== null && v !== undefined) vals.push(v);
+      }
+      if (vals.length > 0) {
+        var minVal = vals[0], maxVal = vals[0], sumVal = 0;
+        for (var j = 0; j < vals.length; j++) {
+          if (vals[j] < minVal) minVal = vals[j];
+          if (vals[j] > maxVal) maxVal = vals[j];
+          sumVal += vals[j];
+        }
+        dimData.push({
+          name: 'emb_' + i,
+          value: [i, minVal, maxVal, sumVal / vals.length]
+        });
+      }
+    }
+
+    ch0.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis', formatter: function(params) {
+        var res = params[0].name + '<br/>';
+        for (var i = 0; i < params.length; i++) {
+          var p = params[i];
+          res += p.seriesName + ': ' + p.value[1].toFixed(3) + ' ~ ' + p.value[2].toFixed(3) + '<br/>';
+        }
+        return res;
+      }},
+      legend: { bottom: 10, textStyle: { color: '#94a3b8' } },
+      grid: { left: 60, right: 40, top: 40, bottom: 60 },
+      xAxis: {
+        type: 'category',
+        data: dimData.map(function(d) { return d.name; }),
+        axisLabel: { color: '#64748b', fontSize: 10 }
+      },
+      yAxis: {
+        type: 'value',
+        name: '嵌入值',
+        nameLocation: 'middle',
+        nameGap: 45,
+        axisLabel: { color: '#64748b', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#e2e8f0' } }
+      },
+      series: [
+        {
+          name: '范围',
+          type: 'candlestick',
+          data: dimData.map(function(d) { return [d.value[1], d.value[2], d.value[1], d.value[2]]; }),
+          itemStyle: { color: '#60a5fa', color0: '#60a5fa' }
+        },
+        {
+          name: '均值',
+          type: 'line',
+          data: dimData.map(function(d) { return d.value[3]; }),
+          itemStyle: { color: '#f59e0b' },
+          symbol: 'circle',
+          symbolSize: 8
+        }
+      ]
+    });
+
+    var typeCount = {};
+    for (var i = 0; i < data.length; i++) {
+      var t = data[i].primary_type || 'Unknown';
+      typeCount[t] = (typeCount[t] || 0) + 1;
+    }
+    var typeShortNames = {
+      'Company': 'Company',
+      'Person': 'Person',
+      'Beneficial Owner': 'Beneficial\nOwner',
+      'Company Contacts': 'Contacts',
+      'Unknown Org': 'Unknown\nOrg',
+      'Unknown': 'Unknown'
+    };
+    var typeData = Object.entries(typeCount).map(function(entry) {
+      var name = entry[0];
+      var value = entry[1];
+      return {
+        value: value,
+        name: typeShortNames[name] || name,
+        itemStyle: { color: getColorByType(name) }
+      };
+    }).sort(function(a, b) { return b.value - a.value; });
+
+    ch1.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: { bottom: 5, textStyle: { color: '#64748b', fontSize: 10 } },
+      series: [{
+        type: 'pie',
+        radius: ['30%', '50%'],
+        center: ['50%', '42%'],
+        avoidLabelOverlap: true,
+        label: { show: true, color: '#e2e8f0', fontSize: 10, formatter: '{b}\n{d}%' },
+        labelLine: { length: 10, length2: 12 },
+        emphasis: { label: { show: true, fontSize: 14, fontWeight: 'bold' } },
+        data: typeData
+      }]
+    });
+
+    var countryCount = {};
+    for (var i = 0; i < data.length; i++) {
+      var c = data[i].country || 'Unknown';
+      countryCount[c] = (countryCount[c] || 0) + 1;
+    }
+    var countryData = Object.entries(countryCount)
+      .sort(function(a, b) { return b[1] - a[1]; })
+      .slice(0, 15);
+
+    var countryLogData = countryData.map(function(d) {
+      return { name: d[0], value: d[1], logVal: Math.log10(Math.max(d[1], 0.5)) };
+    }).reverse();
+
+    ch2.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' },
+        formatter: function(params) {
+          var d = params[0];
+          return d.name + '<br/>实体数: <b>' + d.data.value + '</b>';
+        }
+      },
+      grid: { left: 110, right: 70, top: 20, bottom: 30 },
+      xAxis: {
+        type: 'value',
+        min: -0.3,
+        name: '实体数（对数刻度）',
+        nameLocation: 'middle',
+        nameGap: 35,
+        axisLabel: {
+          color: '#64748b', fontSize: 10,
+          formatter: function(v) {
+            if (v < 0) return '';
+            return Math.round(Math.pow(10, v)).toLocaleString();
+          }
+        },
+        splitLine: { lineStyle: { color: '#e2e8f0' } }
+      },
+      yAxis: {
+        type: 'category',
+        data: countryLogData.map(function(d) { return d.name; }),
+        axisLabel: { color: '#64748b', fontSize: 11 }
+      },
+      series: [{
+        type: 'bar',
+        barWidth: 16,
+        data: countryLogData.map(function(d) {
+          return {
+            value: d.logVal,
+            originValue: d.value,
+            itemStyle: { color: '#1e40af', borderRadius: [0, 4, 4, 0] }
+          };
+        }),
+        label: {
+          show: true,
+          position: 'right',
+          fontSize: 10,
+          color: '#34d399',
+          formatter: function(p) { return p.data.originValue; }
+        }
+      }]
+    });
+
+    var normHist = {};
+    for (var i = 0; i < data.length; i++) {
+      var normVal = data[i]._norm;
+      var bin = Math.max(0, Math.floor(normVal / 0.5) * 0.5);
+      normHist[bin] = (normHist[bin] || 0) + 1;
+    }
+    var sorted = Object.keys(normHist).map(Number).sort(function(a, b) { return a - b; });
+    var normRanges = [];
+    var normCounts = [];
+    for (var i = 0; i < sorted.length; i++) {
+      var k = sorted[i];
+      normRanges.push(k.toFixed(1) + '-' + (k + 0.5).toFixed(1));
+      normCounts.push(normHist[k]);
+    }
+
+    var normCountsLog = normCounts.map(function(v) {
+      return Math.log10(v + 1);
+    });
+
+    ch3.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(params) {
+          var idx = params[0].dataIndex;
+          return normRanges[idx] + '<br/>节点数: <b>' + normCounts[idx] + '</b>';
+        }
+      },
+      grid: { left: 70, right: 40, top: 40, bottom: 60 },
+      xAxis: {
+        type: 'category',
+        data: normRanges,
+        name: 'L2 范数',
+        nameLocation: 'middle',
+        nameGap: 40,
+        axisLabel: { color: '#64748b', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#e2e8f0' } }
+      },
+      yAxis: {
+        type: 'value',
+        name: '节点数（对数刻度）',
+        nameLocation: 'middle',
+        nameGap: 55,
+        axisLabel: {
+          color: '#64748b', fontSize: 10,
+          formatter: function(v) {
+            var real = Math.round(Math.pow(10, v) - 1);
+            return real > 0 ? real.toLocaleString() : '0';
+          }
+        },
+        splitLine: { lineStyle: { color: '#e2e8f0' } }
+      },
+      series: [{
+        type: 'bar',
+        data: normCountsLog,
+        itemStyle: { color: '#a78bfa', borderRadius: [4, 4, 0, 0] }
+      }]
+    });
+
+    statusOk('渲染完成: ' + data.length.toLocaleString() + ' 个节点');
+  } catch (e) {
+    statusErr('渲染失败: ' + e.message);
+    console.error(e);
+  }
+}
+
+main().catch(function(e) {
+  statusErr('致命错误: ' + e.message);
+  console.error(e);
+});
+</script>
+</body>
+</html>

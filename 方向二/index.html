@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向二 · 实体属性特征分析</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif; background: #f1f5f9; color: #1e293b; }
+.topbar { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: 52px; background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e2e8f0; }
+.topbar h1 { font-size: 16px; font-weight: 700; } .topbar h1 em { font-style: normal; color: #1e40af; }
+.topbar .ctl { display: flex; gap: 12px; align-items: center; }
+.topbar select { padding: 6px 28px 6px 10px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; color: #1e293b; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2394a3b8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+.topbar .lbl { font-size: 13px; color: #64748b; }
+.page { max-width: 1200px; margin: 0 auto; padding: 0 32px 60px; }
+.hero { display: flex; gap: 16px; padding: 28px 0 12px; }
+.card { flex: 1; background: #ffffff; border-radius: 12px; padding: 18px 22px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.card .num { font-size: 28px; font-weight: 800; } .card .lbl { font-size: 13px; color: #64748b; margin-top: 2px; } .card .sub { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+.c-blue { color: #1e40af; } .c-red { color: #dc2626; } .c-green { color: #059669; } .c-amber { color: #d97706; }
+.section { background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; overflow: hidden; }
+.sec-hd { padding: 18px 24px 0; display: flex; align-items: baseline; gap: 12px; }
+.sec-hd h2 { font-size: 17px; font-weight: 700; color: #1e293b; } .sec-hd .desc { font-size: 13px; color: #94a3b8; }
+.chart-body { padding: 8px 16px 12px; }
+.cv { width: 100%; height: 480px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.two-col .section { margin-bottom: 0; }
+.footer { text-align: center; padding: 24px 0 40px; font-size: 13px; color: #94a3b8; }
+#status { padding: 10px 24px; font-size: 13px; color: #64748b; }
+#status .ok { color: #059669; } #status .err { color: #dc2626; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .hero { flex-wrap: wrap; } .card { min-width: 140px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>📊 方向二 · <em>实体属性特征分析</em></h1>
+  <div class="ctl">
+    <span class="lbl">国家</span><select id="f-cc"><option value="all">全部</option></select>
+    <span class="lbl">筛选</span><select id="f-filter"><option value="all">全部</option><option value="offshore">仅离岸/避税港</option><option value="seafood">仅海产品相关</option><option value="outlier">仅收入离群值</option></select>
+  </div>
+</div>
+
+<div class="page">
+  <div id="status">加载中...</div>
+  <div class="hero" id="hero"></div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>💰 收入 vs 关系数量 · 热力图</h2><span class="desc">仅含真实收入实体（>20K OMU · 颜色越亮实体越多）</span></div>
+    <div class="chart-body"><div id="c0" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>🎯 海产品评分分布</h2><span class="desc">海产相关度评分 (score > 0)</span></div>
+    <div class="chart-body"><div id="c1" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>🌍 国家分布</h2><span class="desc">实体数量前20国家（对数刻度）</span></div>
+    <div class="chart-body"><div id="c2" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-hd"><h2>🏢 实体类型分布</h2><span class="desc">各类型实体占比</span></div>
+    <div class="chart-body"><div id="c3" class="cv"></div></div>
+  </div>
+
+  <div class="section">
+      <div class="sec-hd"><h2>🔗 关系数量分布</h2><span class="desc">含无关系实体</span></div>
+      <div class="chart-body"><div id="c4" class="cv"></div></div>
+    </div>
+</div>
+
+<script>
+var allData = [];
+var ch0, ch1, ch2, ch3, ch4;
+var LINE_COLOR = '#e2e8f0';
+var COLS = { 'Company': '#1e40af', 'Person': '#2563eb', 'Beneficial Owner': '#3b82f6', 'Company Contacts': '#60a5fa', 'Unknown Org': '#94a3b8' };
+
+function statusOk(msg) {
+  document.getElementById('status').innerHTML = '<span class="ok">✓</span> ' + msg;
+}
+function statusErr(msg) {
+  document.getElementById('status').innerHTML = '<span class="err">✗</span> ' + msg + ' 请打开浏览器控制台(F12)查看详细错误';
+}
+
+async function main() {
+  try {
+    statusOk('正在加载数据...');
+    const response = await fetch('output/all_nodes_features.csv');
+    const csvText = await response.text();
+    allData = Papa.parse(csvText, { header: true, dynamicTyping: true }).data;
+    allData = allData.filter(row => row.id);
+    statusOk('数据加载成功: ' + allData.length + ' 条');
+  } catch (e) {
+    statusErr('数据加载失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  try {
+    var countries = {};
+    var byType = {};
+    allData.forEach(function(n) {
+      if (n.country) countries[n.country] = (countries[n.country] || 0) + 1;
+      byType[n.primary_type] = (byType[n.primary_type] || 0) + 1;
+    });
+    var offshoreCount = allData.filter(function(n) { return n.is_offshore === 1 || n.is_offshore === true || n.is_offshore === 'True'; }).length;
+    var seafoodCount = allData.filter(function(n) { return n.seafood_score > 0; }).length;
+    var outlierCount = allData.filter(function(n) { return n.revenue_outlier === 1 || n.revenue_outlier === true || n.revenue_outlier === 'True'; }).length;
+
+    // 修正：彻底去掉了所有的逗号（删除了 .toLocaleString()）
+    document.getElementById('hero').innerHTML =
+      '<div class="card"><div class="num c-blue">' + allData.length + '</div><div class="lbl">总实体数</div></div>' +
+      '<div class="card"><div class="num c-red">' + offshoreCount + '</div><div class="lbl">离岸/避税港</div></div>' +
+      '<div class="card"><div class="num c-green">' + seafoodCount + '</div><div class="lbl">海产品相关</div></div>' +
+      '<div class="card"><div class="num c-amber">' + outlierCount + '</div><div class="lbl">收入离群值</div></div>';
+
+    var sel = document.getElementById('f-cc');
+    Object.entries(countries).filter(function(e){return e[1]>=5}).sort(function(a,b){return b[1]-a[1]}).forEach(function(e){
+      var displayName = e[0] === 'UNKNOWN' ? 'Unknown' : e[0];
+var o = document.createElement('option'); o.value = e[0]; o.textContent = displayName + ' (' + e[1] + ')'; sel.appendChild(o);
+    });
+
+    statusOk('ECharts 初始化中...');
+  } catch (e) {
+    statusErr('数据处理失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  try {
+    ch0 = echarts.init(document.getElementById('c0'));
+    ch1 = echarts.init(document.getElementById('c1'));
+    ch2 = echarts.init(document.getElementById('c2'));
+    ch3 = echarts.init(document.getElementById('c3'));
+    ch4 = echarts.init(document.getElementById('c4'));
+
+    window.addEventListener('resize', function() { ch0.resize(); ch1.resize(); ch2.resize(); ch3.resize(); ch4.resize(); });
+
+    statusOk('渲染中...');
+  } catch (e) {
+    statusErr('ECharts 初始化失败: ' + e.message);
+    console.error(e);
+    return;
+  }
+
+  document.getElementById('f-cc').addEventListener('change', refresh);
+  document.getElementById('f-filter').addEventListener('change', refresh);
+
+  refresh();
+  statusOk('页面就绪');
+}
+
+function filtered() {
+  var cc = document.getElementById('f-cc').value;
+  var filter = document.getElementById('f-filter').value;
+  return allData.filter(function(n) {
+    if (cc !== 'all' && n.country !== cc) return false;
+    if (filter === 'offshore' && !(n.is_offshore === 1 || n.is_offshore === true || n.is_offshore === 'True')) return false;
+    if (filter === 'seafood' && !(n.seafood_score > 0)) return false;
+    if (filter === 'outlier' && !(n.revenue_outlier === 1 || n.revenue_outlier === true || n.revenue_outlier === 'True')) return false;
+    return true;
+  });
+}
+
+function refresh() {
+  try {
+    var data = filtered();
+
+    // ================= 热力图 (ch0) =================
+    var heatData = [];
+    // 收入区间 (OMU) — 按实际数据分布划分
+    // 收入区间 — 仅统计有真实收入变化的实体 (>20K, 过滤掉默认值16K)
+    var xLabels = ['20K-100K', '100K-500K', '500K-1M', '1M-10M', '10M-50M', '50M+'];
+    var xEdges = [20000, 100000, 500000, 1000000, 10000000, 50000000, Infinity];
+    // 关系数区间
+    var yLabels = ['0', '1', '2-3', '4-7', '8-15', '16+'];
+    var yEdges = [0, 1, 2, 4, 8, 16, Infinity];
+
+    // 初始化计数矩阵
+    var heatMatrix = [];
+    for (var xi = 0; xi < xLabels.length; xi++) {
+      heatMatrix[xi] = [];
+      for (var yi = 0; yi < yLabels.length; yi++) {
+        heatMatrix[xi][yi] = 0;
+      }
+    }
+
+    data.forEach(function(n) {
+      if (n.revenue_omu >= 20000 && n.total_relationship_count != null) {
+        var rev = n.revenue_omu;
+        var rel = n.total_relationship_count;
+        var xi = -1, yi = -1;
+        for (var i = 0; i < xEdges.length - 1; i++) {
+          if (rev >= xEdges[i] && rev < xEdges[i + 1]) { xi = i; break; }
+        }
+        for (var j = 0; j < yEdges.length - 1; j++) {
+          if (rel >= yEdges[j] && rel < yEdges[j + 1]) { yi = j; break; }
+        }
+        if (xi >= 0 && yi >= 0) {
+          heatMatrix[xi][yi]++;
+        }
+      }
+    });
+
+    for (var xi = 0; xi < xLabels.length; xi++) {
+      for (var yi = 0; yi < yLabels.length; yi++) {
+        heatData.push([xi, yi, heatMatrix[xi][yi]]);
+      }
+    }
+
+    var maxHeat = 0;
+    var nonZeroCount = 0;
+    heatData.forEach(function(d) { if (d[2] > maxHeat) maxHeat = d[2]; if (d[2] > 0) nonZeroCount++; });
+
+    // 用对数变换改善颜色对比度
+    var heatDisplay = heatData.map(function(d) {
+      return [d[0], d[1], d[2] > 0 ? Math.log10(d[2] + 1) : 0];
+    });
+    var maxDisplay = Math.log10(maxHeat + 1);
+
+    ch0.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        formatter: function(p) {
+          var raw = heatData[p.dataIndex];
+          return '<b>' + xLabels[raw[0]] + ' OMU</b> · <b>' + yLabels[raw[1]] + ' 条</b><br/>实体数: <b>' + raw[2] + '</b>';
+        }
+      },
+      grid: { left: 100, right: 80, top: 20, bottom: 110 },
+      xAxis: {
+        type: 'category',
+        data: xLabels,
+        name: '年收入 (OMU)',
+        nameLocation: 'middle',
+        nameGap: 40,
+        axisLabel: { color: '#64748b', fontSize: 10, rotate: 30 },
+        splitLine: { lineStyle: { color: '#e2e8f0' } }
+      },
+      yAxis: {
+        type: 'category',
+        data: yLabels,
+        name: '总关系数',
+        nameLocation: 'middle',
+        nameGap: 50,
+        axisLabel: { color: '#64748b', fontSize: 10 },
+        splitLine: { lineStyle: { color: '#e2e8f0' } }
+      },
+      visualMap: {
+        min: 0,
+        max: maxDisplay,
+        calculable: true,
+        orient: 'horizontal',
+        left: '43.5%',
+        bottom: 0,
+        inRange: { color: ['#eff6ff', '#bfdbfe', '#60a5fa', '#2563eb', '#1e40af', '#1e3a8a'] },
+        textStyle: { color: '#64748b', fontSize: 10 },
+        formatter: function(v) { return Math.round(Math.pow(10, v) - 1); }
+      },
+      series: [{
+        type: 'heatmap',
+        data: heatDisplay,
+        label: {
+          show: true,
+          fontSize: 11,
+          fontWeight: 'bold',
+          color: '#1e293b',
+          formatter: function(p) {
+            var raw = heatData[p.dataIndex];
+            return String(raw[2]);
+          }
+        },
+        emphasis: {
+          itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.5)' }
+        }
+      }]
+    });
+    // ================= 热力图配置结束 =================
+
+    // =============== 海产品评分分布 (ch1) ===============
+    var seafoodCounts = {};
+    data.forEach(function(n) {
+      var v = n.seafood_score || 0;
+      seafoodCounts[v] = (seafoodCounts[v] || 0) + 1;
+    });
+    var scoreZero = seafoodCounts[0] || 0;
+    var scoreLabels = [];
+    var scoreValues = [];
+    Object.keys(seafoodCounts).forEach(function(k) {
+      if (parseFloat(k) > 0) {
+        scoreLabels.push(parseFloat(k).toFixed(2));
+        scoreValues.push(seafoodCounts[k]);
+      }
+    });
+
+    ch1.setOption({
+      backgroundColor: 'transparent',
+      title: {
+        text: '海产相关实体: ' + (data.length - scoreZero) + ' / ' + data.length,
+        left: 12, top: 6,
+        textStyle: { fontSize: 11, color: '#94a3b8' },
+      },
+      tooltip: { trigger: 'axis' },
+      legend: { top: 5, right: 20, textStyle: { color: '#64748b', fontSize: 10 } },
+      grid: { left: 90, right: 40, top: 50, bottom: 50 },
+      xAxis: {
+        type: 'value',
+        name: '实体数',
+        nameLocation: 'middle',
+        nameGap: 35,
+        axisLabel: { color: '#64748b', fontSize: 10 },
+        splitLine: { lineStyle: { color: LINE_COLOR } },
+      },
+      yAxis: {
+        type: 'category',
+        data: scoreLabels,
+        axisLabel: {
+          color: '#1e293b', fontSize: 11,
+          formatter: function(v) { return '分数 ' + v; }
+        },
+      },
+      series: [{
+        type: 'bar',
+        data: scoreValues.map(function(v) {
+          return { value: v, itemStyle: { color: '#1e40af', borderRadius: [0, 4, 4, 0] } };
+        }),
+        barWidth: 20,
+        label: { show: true, position: 'right', fontSize: 10, color: '#1e40af', formatter: function(p) { return p.value; } },
+      }],
+    });
+
+    // =============== 国家分布 (ch2) ===============
+    var byCc = {};
+    data.forEach(function(n) {
+      var c = n.country === 'UNKNOWN' ? 'Unknown' : n.country;
+      byCc[c] = (byCc[c] || 0) + 1;
+    });
+    var ccList = Object.entries(byCc).sort(function(a,b) { return b[1] - a[1]; }).slice(0, 20).reverse();
+
+    ch2.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'axis',
+        axisPointer: { type: 'shadow' }
+      },
+      grid: { left: 110, right: 70, top: 20, bottom: 30 },
+      xAxis: {
+        type: 'log', // 修正：直接使用了原生对数轴
+        logBase: 10,
+        name: '实体数（对数刻度）',
+        nameLocation: 'middle',
+        nameGap: 35,
+        axisLabel: { color: '#64748b', fontSize: 10 },
+        splitLine: { lineStyle: { color: LINE_COLOR } }
+      },
+      yAxis: { type: 'category', data: ccList.map(function(x) { return x[0]; }), axisLabel: { color: '#64748b', fontSize: 11 } },
+      series: [{
+        type: 'bar',
+        barWidth: 16,
+        data: ccList.map(function(x) {
+          return {
+            value: x[1],
+            itemStyle: { color: '#1e40af', borderRadius: [0, 4, 4, 0] }
+          };
+        }),
+        label: {
+          show: true,
+          position: 'right',
+          fontSize: 10,
+          color: '#1e40af'
+        }
+      }]
+    });
+
+    // =============== 实体类型分布 (ch3) ===============
+    var byType = {};
+    data.forEach(function(n) {
+      byType[n.primary_type] = (byType[n.primary_type] || 0) + 1;
+    });
+    var typeData = Object.entries(byType).map(function(e) {
+      return { value: e[1], name: e[0], itemStyle: { color: COLS[e[0]] || '#94a3b8' } };
+    });
+
+    ch3.setOption({
+      backgroundColor: 'transparent',
+      title: { text: '共 5 种实体类型', left: 12, top: 8, textStyle: { fontSize: 12, color: '#64748b' } },
+      tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+      legend: { bottom: 5, textStyle: { color: '#64748b', fontSize: 10 } },
+      series: [{
+        type: 'pie',
+        radius: ['45%', '70%'],
+        center: ['50%', '48%'],
+        avoidLabelOverlap: true,
+        label: { show: true, color: '#1e293b', fontSize: 11, formatter: '{b}\n{d}%' },
+        labelLine: { lineStyle: { color: '#cbd5e1' } },
+        emphasis: { label: { show: true, fontSize: 15, fontWeight: 'bold', color: '#1e293b' } },
+        data: typeData
+      }]
+    });
+
+    // =============== 关系数量分布 (ch4) ===============
+    var relByRange = {};
+    var zeroCount = 0;
+    data.forEach(function(n) {
+      var r = n.total_relationship_count || 0;
+      if (r === 0) { zeroCount++; return; }
+      if (r <= 3) { relByRange['1-3'] = (relByRange['1-3'] || 0) + 1; }
+      else if (r <= 10) { relByRange['4-10'] = (relByRange['4-10'] || 0) + 1; }
+      else if (r <= 30) { relByRange['11-30'] = (relByRange['11-30'] || 0) + 1; }
+      else { relByRange['31+'] = (relByRange['31+'] || 0) + 1; }
+    });
+    relByRange['0'] = zeroCount;
+    var relOrder = ['0', '1-3', '4-10', '11-30', '31+'];
+    var relCategories = [];
+    var relValues = [];
+    relOrder.forEach(function(key) {
+      if (relByRange[key]) {
+        relCategories.push(key);
+        relValues.push(relByRange[key]);
+      }
+    });
+
+    var relDisplayValues = relValues.map(function(v) { return Math.log10(v + 1); });
+    var relMax = Math.max.apply(null, relDisplayValues);
+
+    var relTickValues = [];
+    var relTickLabels = {};
+    [0, 1, 10, 100, 500, 1000, 5000, 10000].forEach(function(n) {
+      var t = Math.log10(n + 1);
+      if (t <= relMax * 1.1) {
+        relTickValues.push(t);
+        relTickLabels[t] = n >= 1000 ? (n / 1000).toFixed(0) + 'K' : String(n);
+      }
+    });
+
+    ch4.setOption({
+      backgroundColor: 'transparent',
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(params) {
+          var idx = params[0].dataIndex;
+          return '<b>' + relCategories[idx] + ' 条关系</b><br/>实体数: ' + relValues[idx];
+        }
+      },
+      grid: { left: 100, right: 60, top: 20, bottom: 50 },
+      xAxis: {
+        type: 'value',
+        name: '实体数（对数变换）',
+        nameLocation: 'middle',
+        nameGap: 35,
+        max: relMax * 1.08,
+        axisLabel: {
+          color: '#64748b', fontSize: 10,
+          formatter: function(v) { return relTickLabels[v] || ''; }
+        },
+        axisTick: {
+          alignWithLabel: true,
+          customValues: relTickValues
+        },
+        splitLine: { lineStyle: { color: LINE_COLOR } },
+      },
+      yAxis: {
+        type: 'category',
+        data: relCategories,
+        axisLabel: { color: '#1e293b', fontSize: 11 },
+      },
+      series: [{
+        type: 'bar',
+        data: relDisplayValues.map(function(v, i) {
+            var color = i === 0 ? '#cbd5e1' : '#2563eb';
+            return { value: v, itemStyle: { color: color, borderRadius: [0, 4, 4, 0] } };
+          }),
+        barWidth: 18,
+        label: { show: true, position: 'right', fontSize: 10, color: '#64748b', formatter: function(p) { return relValues[p.dataIndex]; } },
+      }],
+    });
+
+    statusOk('渲染完成: ' + data.length + ' 条数据');
+  } catch (e) {
+    statusErr('渲染失败: ' + e.message);
+    console.error(e);
+  }
+}
+
+main().catch(function(e) {
+  statusErr('致命错误: ' + e.message);
+  console.error(e);
+});
+</script>
+</body>
+</html>

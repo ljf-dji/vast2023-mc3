@@ -1,0 +1,1870 @@
+{
+  "generated_at": "2026-05-30T01:18:03.154905",
+  "config": {
+    "similarity_threshold": 0.85,
+    "same_type_only": true,
+    "same_country_only": true,
+    "original_node_count": 51544,
+    "original_link_count": 24036,
+    "fuzzy_library": "rapidfuzz"
+  },
+  "summary": {
+    "original_node_records": 51544,
+    "resolved_entities": 48560,
+    "merged_records": 2984,
+    "merge_groups": 1767,
+    "largest_group_size": 180,
+    "edge_stats": {
+      "original_edges": 24036,
+      "self_loops_removed": 0,
+      "duplicate_edges_removed": 0,
+      "final_edges": 24036
+    }
+  },
+  "top_merge_groups": [
+    {
+      "canonical_id": "Palmer and Sons",
+      "member_count": 180,
+      "members": [
+        "Andersen and Sons",
+        "Anderson and Sons",
+        "Anthony and Sons",
+        "Austin and Sons",
+        "Bailey and Sons",
+        "Ball and Sons",
+        "Ballard and Sons",
+        "Banks and Sons",
+        "Barnes and Sons",
+        "Barnett and Sons",
+        "Barrett and Sons",
+        "Bass and Sons",
+        "Bates and Sons",
+        "Beard and Sons",
+        "Becker and Sons",
+        "Bell and Sons",
+        "Bennett and Sons",
+        "Berg and Sons",
+        "Berger and Sons",
+        "Berry and Sons",
+        "Boone and Sons",
+        "Boyd and Sons",
+        "Bradley and Sons",
+        "Briggs and Sons",
+        "Bright and Sons",
+        "Brock and Sons",
+        "Brooks and Sons",
+        "Burgess and Sons",
+        "Burns and Sons",
+        "Burton and Sons",
+        "Cain and Sons",
+        "Carlson and Sons",
+        "Case and Sons",
+        "Cervantes and Sons",
+        "Chen and Sons",
+        "Cherry and Sons",
+        "Chung and Sons",
+        "Clarke and Sons",
+        "Clay and Sons",
+        "Cole and Sons",
+        "Coleman and Sons",
+        "Conway and Sons",
+        "Cook and Sons",
+        "Cooley and Sons",
+        "Cooper and Sons",
+        "Craig and Sons",
+        "Cross and Sons",
+        "Donovan and Sons",
+        "Doyle and Sons",
+        "Duran and Sons",
+        "Eaton and Sons",
+        "Edwards and Sons",
+        "Ellis and Sons",
+        "Evans and Sons",
+        "Ewing and Sons",
+        "Flowers and Sons",
+        "Fowler and Sons",
+        "Frank and Sons",
+        "Franklin and Sons",
+        "Freeman and Sons",
+        "Friedman and Sons",
+        "Fuller and Sons",
+        "Gaines and Sons",
+        "Gardner and Sons",
+        "Garrett and Sons",
+        "Garza and Sons",
+        "George and Sons",
+        "Gill and Sons",
+        "Gilmore and Sons",
+        "Gomez and Sons",
+        "Gordon and Sons",
+        "Grant and Sons",
+        "Graves and Sons",
+        "Green and Sons",
+        "Greene and Sons",
+        "Greer and Sons",
+        "Gregory and Sons",
+        "Hall and Sons",
+        "Hampton and Sons",
+        "Hardin and Sons",
+        "Harding and Sons",
+        "Hardy and Sons",
+        "Harper and Sons",
+        "Harrison and Sons",
+        "Hays and Sons",
+        "Henderson and Sons",
+        "Hoover and Sons",
+        "Huber and Sons",
+        "Hull and Sons",
+        "Hunter and Sons",
+        "Johns and Sons",
+        "Johnston and Sons",
+        "Jordan and Sons",
+        "Joyce and Sons",
+        "Keller and Sons",
+        "Kent and Sons",
+        "Klein and Sons",
+        "Knight and Sons",
+        "Kramer and Sons",
+        "Lam and Sons",
+        "Landry and Sons",
+        "Lane and Sons",
+        "Larson and Sons",
+        "Le and Sons",
+        "Lee and Sons",
+        "Lewis and Sons",
+        "Lin and Sons",
+        "Lopez and Sons",
+        "Lowe and Sons",
+        "Lozano and Sons",
+        "Lucas and Sons",
+        "Mahoney and Sons",
+        "Marshall and Sons",
+        "Martin and Sons",
+        "Martinez and Sons",
+        "Mathis and Sons",
+        "Maxwell and Sons",
+        "May and Sons",
+        "Mcpherson and Sons",
+        "Mercer and Sons",
+        "Meyer and Sons",
+        "Mills and Sons",
+        "Montes and Sons",
+        "Moore and Sons",
+        "Mora and Sons",
+        "Morales and Sons",
+        "Moreno and Sons",
+        "Morgan and Sons",
+        "Morrison and Sons",
+        "Morrow and Sons",
+        "Moss and Sons",
+        "Murillo and Sons",
+        "Murray and Sons",
+        "Myers and Sons",
+        "Nelson and Sons",
+        "Nolan and Sons",
+        "Norris and Sons",
+        "Obrien and Sons",
+        "Oneal and Sons",
+        "Ortega and Sons",
+        "Osborne and Sons",
+        "Owens and Sons",
+        "Pace and Sons",
+        "Page and Sons",
+        "Palmer and Sons",
+        "Park and Sons",
+        "Parker and Sons",
+        "Parsons and Sons",
+        "Patterson and Sons",
+        "Payne and Sons",
+        "Pearson and Sons",
+        "Petersen and Sons",
+        "Potter and Sons",
+        "Powell and Sons",
+        "Powers and Sons",
+        "Price and Sons",
+        "Prince and Sons",
+        "Ray and Sons",
+        "Reese and Sons",
+        "Rice and Sons",
+        "Rivera and Sons",
+        "Robbins and Sons",
+        "Robles and Sons",
+        "Rojas and Sons",
+        "Rollins and Sons",
+        "Romero and Sons",
+        "Rosales and Sons",
+        "Ross and Sons",
+        "Rowe and Sons",
+        "Roy and Sons",
+        "Salinas and Sons",
+        "Sanders and Sons",
+        "Sexton and Sons",
+        "Shah and Sons",
+        "Sharp and Sons",
+        "Shaw and Sons",
+        "Shepard and Sons",
+        "Shepherd and Sons",
+        "Sheppard and Sons",
+        "Small and Sons"
+      ],
+      "normalized_names": {
+        "Palmer and Sons": "palmer and sons",
+        "Moreno and Sons": "moreno and sons",
+        "Hall and Sons": "hall and sons",
+        "Anthony and Sons": "anthony and sons",
+        "Cole and Sons": "cole and sons",
+        "Edwards and Sons": "edwards and sons",
+        "Powers and Sons": "powers and sons",
+        "Cain and Sons": "cain and sons",
+        "Hunter and Sons": "hunter and sons",
+        "Flowers and Sons": "flowers and sons",
+        "Parker and Sons": "parker and sons",
+        "Graves and Sons": "graves and sons",
+        "Berry and Sons": "berry and sons",
+        "Roy and Sons": "roy and sons",
+        "Doyle and Sons": "doyle and sons",
+        "Clarke and Sons": "clarke and sons",
+        "Bell and Sons": "bell and sons",
+        "Owens and Sons": "owens and sons",
+        "Osborne and Sons": "osborne and sons",
+        "Pearson and Sons": "pearson and sons",
+        "Martin and Sons": "martin and sons",
+        "Green and Sons": "green and sons",
+        "Larson and Sons": "larson and sons",
+        "Ball and Sons": "ball and sons",
+        "Cherry and Sons": "cherry and sons",
+        "Patterson and Sons": "patterson and sons",
+        "Mills and Sons": "mills and sons",
+        "Bailey and Sons": "bailey and sons",
+        "Brooks and Sons": "brooks and sons",
+        "Park and Sons": "park and sons",
+        "Kent and Sons": "kent and sons",
+        "Mora and Sons": "mora and sons",
+        "Berg and Sons": "berg and sons",
+        "Lee and Sons": "lee and sons",
+        "Joyce and Sons": "joyce and sons",
+        "Rivera and Sons": "rivera and sons",
+        "Gaines and Sons": "gaines and sons",
+        "Eaton and Sons": "eaton and sons",
+        "Keller and Sons": "keller and sons",
+        "Anderson and Sons": "anderson and sons",
+        "Shepard and Sons": "shepard and sons",
+        "Lowe and Sons": "lowe and sons",
+        "Knight and Sons": "knight and sons",
+        "Moss and Sons": "moss and sons",
+        "Cook and Sons": "cook and sons",
+        "Lopez and Sons": "lopez and sons",
+        "Sharp and Sons": "sharp and sons",
+        "Henderson and Sons": "henderson and sons",
+        "Garza and Sons": "garza and sons",
+        "Grant and Sons": "grant and sons",
+        "Evans and Sons": "evans and sons",
+        "Lewis and Sons": "lewis and sons",
+        "Burns and Sons": "burns and sons",
+        "Johnston and Sons": "johnston and sons",
+        "Mathis and Sons": "mathis and sons",
+        "Bradley and Sons": "bradley and sons",
+        "Robles and Sons": "robles and sons",
+        "Clay and Sons": "clay and sons",
+        "Morrison and Sons": "morrison and sons",
+        "Bright and Sons": "bright and sons",
+        "Maxwell and Sons": "maxwell and sons",
+        "Barnett and Sons": "barnett and sons",
+        "Gardner and Sons": "gardner and sons",
+        "Beard and Sons": "beard and sons",
+        "Johns and Sons": "johns and sons",
+        "Case and Sons": "case and sons",
+        "Meyer and Sons": "meyer and sons",
+        "Shepherd and Sons": "shepherd and sons",
+        "Gordon and Sons": "gordon and sons",
+        "Obrien and Sons": "obrien and sons",
+        "Austin and Sons": "austin and sons",
+        "Rice and Sons": "rice and sons",
+        "Lane and Sons": "lane and sons",
+        "Ellis and Sons": "ellis and sons",
+        "Chen and Sons": "chen and sons",
+        "Gill and Sons": "gill and sons",
+        "Moore and Sons": "moore and sons",
+        "Boone and Sons": "boone and sons",
+        "Morales and Sons": "morales and sons",
+        "Harper and Sons": "harper and sons",
+        "Barnes and Sons": "barnes and sons",
+        "Ross and Sons": "ross and sons",
+        "Greer and Sons": "greer and sons",
+        "Shaw and Sons": "shaw and sons",
+        "Lin and Sons": "lin and sons",
+        "Mercer and Sons": "mercer and sons",
+        "Potter and Sons": "potter and sons",
+        "Greene and Sons": "greene and sons",
+        "George and Sons": "george and sons",
+        "Mahoney and Sons": "mahoney and sons",
+        "Frank and Sons": "frank and sons",
+        "Ewing and Sons": "ewing and sons",
+        "Prince and Sons": "prince and sons",
+        "Parsons and Sons": "parsons and sons",
+        "Mcpherson and Sons": "mcpherson and sons",
+        "Rowe and Sons": "rowe and sons",
+        "Gregory and Sons": "gregory and sons",
+        "Rojas and Sons": "rojas and sons",
+        "Morrow and Sons": "morrow and sons",
+        "Powell and Sons": "powell and sons",
+        "Berger and Sons": "berger and sons",
+        "Robbins and Sons": "robbins and sons",
+        "Martinez and Sons": "martinez and sons",
+        "Landry and Sons": "landry and sons",
+        "Lucas and Sons": "lucas and sons",
+        "Briggs and Sons": "briggs and sons",
+        "Duran and Sons": "duran and sons",
+        "Sheppard and Sons": "sheppard and sons",
+        "Gomez and Sons": "gomez and sons",
+        "Oneal and Sons": "oneal and sons",
+        "Becker and Sons": "becker and sons",
+        "Hampton and Sons": "hampton and sons",
+        "Bennett and Sons": "bennett and sons",
+        "Reese and Sons": "reese and sons",
+        "Morgan and Sons": "morgan and sons",
+        "Hull and Sons": "hull and sons",
+        "Rollins and Sons": "rollins and sons",
+        "Bass and Sons": "bass and sons",
+        "Fowler and Sons": "fowler and sons",
+        "Freeman and Sons": "freeman and sons",
+        "Ballard and Sons": "ballard and sons",
+        "Page and Sons": "page and sons",
+        "May and Sons": "may and sons",
+        "Garrett and Sons": "garrett and sons",
+        "Nelson and Sons": "nelson and sons",
+        "Harding and Sons": "harding and sons",
+        "Myers and Sons": "myers and sons",
+        "Conway and Sons": "conway and sons",
+        "Barrett and Sons": "barrett and sons",
+        "Price and Sons": "price and sons",
+        "Huber and Sons": "huber and sons",
+        "Franklin and Sons": "franklin and sons",
+        "Hardin and Sons": "hardin and sons",
+        "Burton and Sons": "burton and sons",
+        "Cervantes and Sons": "cervantes and sons",
+        "Gilmore and Sons": "gilmore and sons",
+        "Murray and Sons": "murray and sons",
+        "Fuller and Sons": "fuller and sons",
+        "Cross and Sons": "cross and sons",
+        "Ray and Sons": "ray and sons",
+        "Hardy and Sons": "hardy and sons",
+        "Sexton and Sons": "sexton and sons",
+        "Carlson and Sons": "carlson and sons",
+        "Klein and Sons": "klein and sons",
+        "Brock and Sons": "brock and sons",
+        "Cooley and Sons": "cooley and sons",
+        "Norris and Sons": "norris and sons",
+        "Small and Sons": "small and sons",
+        "Bates and Sons": "bates and sons",
+        "Ortega and Sons": "ortega and sons",
+        "Boyd and Sons": "boyd and sons",
+        "Cooper and Sons": "cooper and sons",
+        "Pace and Sons": "pace and sons",
+        "Nolan and Sons": "nolan and sons",
+        "Friedman and Sons": "friedman and sons",
+        "Banks and Sons": "banks and sons",
+        "Montes and Sons": "montes and sons",
+        "Sanders and Sons": "sanders and sons",
+        "Rosales and Sons": "rosales and sons",
+        "Kramer and Sons": "kramer and sons",
+        "Marshall and Sons": "marshall and sons",
+        "Harrison and Sons": "harrison and sons",
+        "Murillo and Sons": "murillo and sons",
+        "Coleman and Sons": "coleman and sons",
+        "Hays and Sons": "hays and sons",
+        "Le and Sons": "le and sons",
+        "Craig and Sons": "craig and sons",
+        "Chung and Sons": "chung and sons",
+        "Burgess and Sons": "burgess and sons",
+        "Jordan and Sons": "jordan and sons",
+        "Hoover and Sons": "hoover and sons",
+        "Andersen and Sons": "andersen and sons",
+        "Lam and Sons": "lam and sons",
+        "Romero and Sons": "romero and sons",
+        "Shah and Sons": "shah and sons",
+        "Salinas and Sons": "salinas and sons",
+        "Petersen and Sons": "petersen and sons",
+        "Payne and Sons": "payne and sons",
+        "Donovan and Sons": "donovan and sons",
+        "Lozano and Sons": "lozano and sons"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Daniel and Sons",
+      "member_count": 28,
+      "members": [
+        "Ayers and Sons",
+        "Barber and Sons",
+        "Boyer and Sons",
+        "Byrd and Sons",
+        "Cantu and Sons",
+        "Cowan and Sons",
+        "Dalton and Sons",
+        "Daniel and Sons",
+        "Day and Sons",
+        "Dean and Sons",
+        "Frye and Sons",
+        "Garner and Sons",
+        "Gates and Sons",
+        "Golden and Sons",
+        "Gould and Sons",
+        "Ibarra and Sons",
+        "Kane and Sons",
+        "Love and Sons",
+        "Macias and Sons",
+        "Malone and Sons",
+        "Mason and Sons",
+        "Mays and Sons",
+        "Mclean and Sons",
+        "Reyes and Sons",
+        "Roach and Sons",
+        "Roman and Sons",
+        "Sawyer and Sons",
+        "Snyder and Sons"
+      ],
+      "normalized_names": {
+        "Daniel and Sons": "daniel and sons",
+        "Snyder and Sons": "snyder and sons",
+        "Garner and Sons": "garner and sons",
+        "Reyes and Sons": "reyes and sons",
+        "Barber and Sons": "barber and sons",
+        "Gates and Sons": "gates and sons",
+        "Cantu and Sons": "cantu and sons",
+        "Love and Sons": "love and sons",
+        "Sawyer and Sons": "sawyer and sons",
+        "Kane and Sons": "kane and sons",
+        "Roach and Sons": "roach and sons",
+        "Mason and Sons": "mason and sons",
+        "Malone and Sons": "malone and sons",
+        "Ayers and Sons": "ayers and sons",
+        "Frye and Sons": "frye and sons",
+        "Gould and Sons": "gould and sons",
+        "Boyer and Sons": "boyer and sons",
+        "Golden and Sons": "golden and sons",
+        "Mays and Sons": "mays and sons",
+        "Cowan and Sons": "cowan and sons",
+        "Byrd and Sons": "byrd and sons",
+        "Dean and Sons": "dean and sons",
+        "Roman and Sons": "roman and sons",
+        "Mclean and Sons": "mclean and sons",
+        "Day and Sons": "day and sons",
+        "Ibarra and Sons": "ibarra and sons",
+        "Dalton and Sons": "dalton and sons",
+        "Macias and Sons": "macias and sons"
+      },
+      "types": [
+        "Company Contacts"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Houston and Sons",
+      "member_count": 22,
+      "members": [
+        "Bean and Sons",
+        "Benson and Sons",
+        "Best and Sons",
+        "Brady and Sons",
+        "Brandt and Sons",
+        "Bryan and Sons",
+        "Henson and Sons",
+        "Hess and Sons",
+        "Ho and Sons",
+        "Hogan and Sons",
+        "Hood and Sons",
+        "Hooper and Sons",
+        "Horn and Sons",
+        "Houston and Sons",
+        "Hughes and Sons",
+        "Logan and Sons",
+        "Newman and Sons",
+        "Norman and Sons",
+        "Olson and Sons",
+        "Orr and Sons",
+        "Pugh and Sons",
+        "Sloan and Sons"
+      ],
+      "normalized_names": {
+        "Bean and Sons": "bean and sons",
+        "Hooper and Sons": "hooper and sons",
+        "Norman and Sons": "norman and sons",
+        "Bryan and Sons": "bryan and sons",
+        "Olson and Sons": "olson and sons",
+        "Houston and Sons": "houston and sons",
+        "Pugh and Sons": "pugh and sons",
+        "Ho and Sons": "ho and sons",
+        "Logan and Sons": "logan and sons",
+        "Brandt and Sons": "brandt and sons",
+        "Hess and Sons": "hess and sons",
+        "Benson and Sons": "benson and sons",
+        "Best and Sons": "best and sons",
+        "Orr and Sons": "orr and sons",
+        "Newman and Sons": "newman and sons",
+        "Hood and Sons": "hood and sons",
+        "Brady and Sons": "brady and sons",
+        "Sloan and Sons": "sloan and sons",
+        "Henson and Sons": "henson and sons",
+        "Horn and Sons": "horn and sons",
+        "Hogan and Sons": "hogan and sons",
+        "Hughes and Sons": "hughes and sons"
+      },
+      "types": [
+        "Unknown Org"
+      ],
+      "countries": [
+        null
+      ]
+    },
+    {
+      "canonical_id": "Mar de la Costa OJSC",
+      "member_count": 15,
+      "members": [
+        "Costa del Mar AS",
+        "Costa del Mar Corporation",
+        "Costa del Mar GmbH",
+        "Costa del Mar N.V.",
+        "Costa del Sol AG",
+        "Costa del Sol Corp",
+        "Costa del Sol Incorporated",
+        "Costa del Sol Kga",
+        "Costa del Sol Oyj",
+        "Mar de la Costa BV",
+        "Mar de la Costa OJSC",
+        "Mar de la Costa Plc",
+        "Ola de la Costa Kga",
+        "Ola de la Costa NV",
+        "Ola de la Costa Sp"
+      ],
+      "normalized_names": {
+        "Costa del Sol AG": "costa del sol",
+        "Costa del Mar GmbH": "costa del mar",
+        "Ola de la Costa NV": "ola de la costa",
+        "Mar de la Costa OJSC": "mar de la costa ojsc",
+        "Costa del Sol Oyj": "costa del sol oyj",
+        "Costa del Sol Kga": "costa del sol kga",
+        "Costa del Sol Corp": "costa del sol",
+        "Costa del Mar AS": "costa del mar as",
+        "Costa del Mar N.V.": "costa del mar n v",
+        "Mar de la Costa BV": "mar de la costa",
+        "Ola de la Costa Sp": "ola de la costa sp",
+        "Costa del Mar Corporation": "costa del mar",
+        "Costa del Sol Incorporated": "costa del sol",
+        "Ola de la Costa Kga": "ola de la costa kga",
+        "Mar de la Costa Plc": "mar de la costa"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Estrella del Mar Co Marine life",
+      "member_count": 14,
+      "members": [
+        "Estrella de Mar BV",
+        "Estrella de Mar Marine",
+        "Estrella de Mar SE",
+        "Estrella de Mar SRL",
+        "Estrella del Mar &",
+        "Estrella del Mar AG",
+        "Estrella del Mar Co Marine life",
+        "Estrella del Mar Sp",
+        "Mar de Estrellas A/S",
+        "Mar de Estrellas BV",
+        "Mar de Estrellas CJSC",
+        "Mar de Estrellas Corporation",
+        "Mar de Estrellas LLC",
+        "Mar de Estrellas NV"
+      ],
+      "normalized_names": {
+        "Mar de Estrellas CJSC": "mar de estrellas cjsc",
+        "Estrella del Mar Sp": "estrella del mar sp",
+        "Mar de Estrellas A/S": "mar de estrellas a s",
+        "Estrella de Mar SE": "estrella de mar se",
+        "Estrella del Mar AG": "estrella del mar",
+        "Estrella de Mar BV": "estrella de mar",
+        "Mar de Estrellas NV": "mar de estrellas",
+        "Estrella del Mar &": "estrella del mar",
+        "Estrella del Mar Co Marine life": "estrella del mar marine life",
+        "Estrella de Mar Marine": "estrella de mar marine",
+        "Mar de Estrellas BV": "mar de estrellas",
+        "Mar de Estrellas Corporation": "mar de estrellas",
+        "Estrella de Mar SRL": "estrella de mar srl",
+        "Mar de Estrellas LLC": "mar de estrellas"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Playa del Mar Limited Liability Company",
+      "member_count": 12,
+      "members": [
+        "Mar de Plata -",
+        "Mar de Plata Corp",
+        "Mar de Plata Incorporated",
+        "Olas del Mar CJSC",
+        "Playa de Oro CJSC",
+        "Playa del Mar AS",
+        "Playa del Mar CJSC",
+        "Playa del Mar Co",
+        "Playa del Mar LC",
+        "Playa del Mar Limited Liability Company",
+        "Playa del Mar Ltd Cargo",
+        "Playa del Mar Ltd. Corporation"
+      ],
+      "normalized_names": {
+        "Playa de Oro CJSC": "playa de oro cjsc",
+        "Playa del Mar Ltd. Corporation": "playa del mar",
+        "Playa del Mar Co": "playa del mar",
+        "Mar de Plata Incorporated": "mar de plata",
+        "Playa del Mar CJSC": "playa del mar cjsc",
+        "Playa del Mar Limited Liability Company": "playa del mar",
+        "Playa del Mar Ltd Cargo": "playa del mar cargo",
+        "Playa del Mar AS": "playa del mar as",
+        "Mar de Plata -": "mar de plata",
+        "Olas del Mar CJSC": "olas del mar cjsc",
+        "Playa del Mar LC": "playa del mar lc",
+        "Mar de Plata Corp": "mar de plata"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Wilkerson Group",
+      "member_count": 12,
+      "members": [
+        "House Group",
+        "Nelson Group",
+        "Olsen Group",
+        "Olson Group",
+        "Owen Group",
+        "Owens Group",
+        "Powers Group",
+        "Rose Group",
+        "Ross Group",
+        "Russo Group",
+        "Wilkerson Group",
+        "Wilson Group"
+      ],
+      "normalized_names": {
+        "Russo Group": "russo group",
+        "Olsen Group": "olsen group",
+        "Nelson Group": "nelson group",
+        "Wilson Group": "wilson group",
+        "Wilkerson Group": "wilkerson group",
+        "Owens Group": "owens group",
+        "Ross Group": "ross group",
+        "Owen Group": "owen group",
+        "Powers Group": "powers group",
+        "Rose Group": "rose group",
+        "House Group": "house group",
+        "Olson Group": "olson group"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Johnson and Sons",
+      "member_count": 10,
+      "members": [
+        "Chase and Sons",
+        "Hansen and Sons",
+        "Hayes and Sons",
+        "Haynes and Sons",
+        "Hines and Sons",
+        "James and Sons",
+        "Johnson and Sons",
+        "Jones and Sons",
+        "Michael and Sons",
+        "Ochoa and Sons"
+      ],
+      "normalized_names": {
+        "Hines and Sons": "hines and sons",
+        "Chase and Sons": "chase and sons",
+        "Jones and Sons": "jones and sons",
+        "James and Sons": "james and sons",
+        "Johnson and Sons": "johnson and sons",
+        "Michael and Sons": "michael and sons",
+        "Hansen and Sons": "hansen and sons",
+        "Haynes and Sons": "haynes and sons",
+        "Ochoa and Sons": "ochoa and sons",
+        "Hayes and Sons": "hayes and sons"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Odonnell, Smith and Johnson",
+      "member_count": 10,
+      "members": [
+        "Johnson, Neal and Miller",
+        "Johnson, Smith and Miller",
+        "Johnson, Smith and Moore",
+        "Johnson, Wilson and Miller",
+        "Miller, Johnson and Reed",
+        "Miller, Simon and Johnson",
+        "Miller, Turner and Johnson",
+        "Miller, Warren and Johnson",
+        "Odonnell, Smith and Johnson",
+        "Rogers, Miller and Johnson"
+      ],
+      "normalized_names": {
+        "Miller, Turner and Johnson": "miller turner and johnson",
+        "Rogers, Miller and Johnson": "rogers miller and johnson",
+        "Miller, Simon and Johnson": "miller simon and johnson",
+        "Miller, Johnson and Reed": "miller johnson and reed",
+        "Johnson, Wilson and Miller": "johnson wilson and miller",
+        "Miller, Warren and Johnson": "miller warren and johnson",
+        "Johnson, Smith and Miller": "johnson smith and miller",
+        "Odonnell, Smith and Johnson": "odonnell smith and johnson",
+        "Johnson, Smith and Moore": "johnson smith and moore",
+        "Johnson, Neal and Miller": "johnson neal and miller"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Haynes Group",
+      "member_count": 9,
+      "members": [
+        "Hale Group",
+        "Haley Group",
+        "Hayes Group",
+        "Haynes Group",
+        "Hays Group",
+        "Hess Group",
+        "Levy Group",
+        "Rice Group",
+        "Riley Group"
+      ],
+      "normalized_names": {
+        "Haynes Group": "haynes group",
+        "Rice Group": "rice group",
+        "Levy Group": "levy group",
+        "Hays Group": "hays group",
+        "Hess Group": "hess group",
+        "Riley Group": "riley group",
+        "Hale Group": "hale group",
+        "Hayes Group": "hayes group",
+        "Haley Group": "haley group"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Ashley and Sons",
+      "member_count": 9,
+      "members": [
+        "Ashley and Sons",
+        "Casey and Sons",
+        "Foster and Sons",
+        "Gross and Sons",
+        "House and Sons",
+        "Moses and Sons",
+        "Mosley and Sons",
+        "Rose and Sons",
+        "Russo and Sons"
+      ],
+      "normalized_names": {
+        "House and Sons": "house and sons",
+        "Ashley and Sons": "ashley and sons",
+        "Gross and Sons": "gross and sons",
+        "Russo and Sons": "russo and sons",
+        "Rose and Sons": "rose and sons",
+        "Mosley and Sons": "mosley and sons",
+        "Casey and Sons": "casey and sons",
+        "Moses and Sons": "moses and sons",
+        "Foster and Sons": "foster and sons"
+      },
+      "types": [
+        "Company Contacts"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Williamson Inc",
+      "member_count": 8,
+      "members": [
+        "Williams Inc",
+        "Williams PLC",
+        "Williamson Inc",
+        "Williamson Ltd",
+        "Willis Inc",
+        "Willis LLC",
+        "Willis Ltd",
+        "Willis PLC"
+      ],
+      "normalized_names": {
+        "Williams PLC": "williams",
+        "Williams Inc": "williams",
+        "Willis Ltd": "willis",
+        "Willis Inc": "willis",
+        "Williamson Inc": "williamson",
+        "Willis LLC": "willis",
+        "Willis PLC": "willis",
+        "Williamson Ltd": "williamson"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Simpson and Sons",
+      "member_count": 8,
+      "members": [
+        "Dixon and Sons",
+        "Kidd and Sons",
+        "Kim and Sons",
+        "Simmons and Sons",
+        "Simon and Sons",
+        "Simpson and Sons",
+        "Sims and Sons",
+        "Solomon and Sons"
+      ],
+      "normalized_names": {
+        "Simpson and Sons": "simpson and sons",
+        "Sims and Sons": "sims and sons",
+        "Kim and Sons": "kim and sons",
+        "Kidd and Sons": "kidd and sons",
+        "Solomon and Sons": "solomon and sons",
+        "Dixon and Sons": "dixon and sons",
+        "Simmons and Sons": "simmons and sons",
+        "Simon and Sons": "simon and sons"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Williams-Becker",
+      "member_count": 8,
+      "members": [
+        "Barnes-Williams",
+        "Walker-Williams",
+        "Williams-Barker",
+        "Williams-Becker",
+        "Williams-Gates",
+        "Williams-Tucker",
+        "Williams-Walker",
+        "Williams-Waters"
+      ],
+      "normalized_names": {
+        "Williams-Becker": "williams becker",
+        "Williams-Gates": "williams gates",
+        "Walker-Williams": "walker williams",
+        "Williams-Waters": "williams waters",
+        "Williams-Tucker": "williams tucker",
+        "Williams-Barker": "williams barker",
+        "Barnes-Williams": "barnes williams",
+        "Williams-Walker": "williams walker"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Williams-Poole",
+      "member_count": 8,
+      "members": [
+        "Cline-Williams",
+        "Le-Williams",
+        "Lee-Williams",
+        "Moore-Willis",
+        "Williams-Moore",
+        "Williams-Noble",
+        "Williams-Poole",
+        "Williams-Riley"
+      ],
+      "normalized_names": {
+        "Williams-Poole": "williams poole",
+        "Williams-Noble": "williams noble",
+        "Lee-Williams": "lee williams",
+        "Williams-Riley": "williams riley",
+        "Le-Williams": "le williams",
+        "Moore-Willis": "moore willis",
+        "Williams-Moore": "williams moore",
+        "Cline-Williams": "cline williams"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Martinez PLC",
+      "member_count": 7,
+      "members": [
+        "Martin Inc",
+        "Martin Ltd",
+        "Martin PLC",
+        "Martinez Inc",
+        "Martinez LLC",
+        "Martinez Ltd",
+        "Martinez PLC"
+      ],
+      "normalized_names": {
+        "Martinez PLC": "martinez",
+        "Martinez LLC": "martinez",
+        "Martin Ltd": "martin",
+        "Martin PLC": "martin",
+        "Martinez Inc": "martinez",
+        "Martin Inc": "martin",
+        "Martinez Ltd": "martinez"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Atkinson LLC",
+      "member_count": 7,
+      "members": [
+        "Atkins Inc",
+        "Atkins Ltd",
+        "Atkinson Inc",
+        "Atkinson LLC",
+        "Atkinson Ltd",
+        "Atkinson PLC",
+        "Watkins LLC"
+      ],
+      "normalized_names": {
+        "Atkins Inc": "atkins",
+        "Atkins Ltd": "atkins",
+        "Atkinson LLC": "atkinson",
+        "Atkinson Ltd": "atkinson",
+        "Atkinson Inc": "atkinson",
+        "Watkins LLC": "watkins",
+        "Atkinson PLC": "atkinson"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Heath Group",
+      "member_count": 7,
+      "members": [
+        "Hahn Group",
+        "Heath Group",
+        "Hogan Group",
+        "Khan Group",
+        "Logan Group",
+        "Vang Group",
+        "Zhang Group"
+      ],
+      "normalized_names": {
+        "Heath Group": "heath group",
+        "Zhang Group": "zhang group",
+        "Hogan Group": "hogan group",
+        "Vang Group": "vang group",
+        "Khan Group": "khan group",
+        "Hahn Group": "hahn group",
+        "Logan Group": "logan group"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Williams-Horton",
+      "member_count": 7,
+      "members": [
+        "Frank-Williams",
+        "Gordon-Williams",
+        "Jordan-Williams",
+        "Williams-Golden",
+        "Williams-Horton",
+        "Williams-Morgan",
+        "Williams-Tran"
+      ],
+      "normalized_names": {
+        "Williams-Tran": "williams tran",
+        "Frank-Williams": "frank williams",
+        "Williams-Horton": "williams horton",
+        "Jordan-Williams": "jordan williams",
+        "Gordon-Williams": "gordon williams",
+        "Williams-Morgan": "williams morgan",
+        "Williams-Golden": "williams golden"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Rodriguez-Martin",
+      "member_count": 7,
+      "members": [
+        "Colon-Rodriguez",
+        "Cook-Rodriguez",
+        "Landry-Rodriguez",
+        "Lane-Rodriguez",
+        "Rodriguez-Cain",
+        "Rodriguez-Long",
+        "Rodriguez-Martin"
+      ],
+      "normalized_names": {
+        "Rodriguez-Martin": "rodriguez martin",
+        "Colon-Rodriguez": "colon rodriguez",
+        "Landry-Rodriguez": "landry rodriguez",
+        "Cook-Rodriguez": "cook rodriguez",
+        "Rodriguez-Long": "rodriguez long",
+        "Rodriguez-Cain": "rodriguez cain",
+        "Lane-Rodriguez": "lane rodriguez"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Johnson-Sloan",
+      "member_count": 7,
+      "members": [
+        "Johnson-Leon",
+        "Johnson-Lewis",
+        "Johnson-Lowe",
+        "Johnson-Pope",
+        "Johnson-Sloan",
+        "Le-Johnson",
+        "Lopez-Johnson"
+      ],
+      "normalized_names": {
+        "Johnson-Sloan": "johnson sloan",
+        "Lopez-Johnson": "lopez johnson",
+        "Johnson-Pope": "johnson pope",
+        "Johnson-Leon": "johnson leon",
+        "Le-Johnson": "le johnson",
+        "Johnson-Lowe": "johnson lowe",
+        "Johnson-Lewis": "johnson lewis"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Daniels and Sons",
+      "member_count": 7,
+      "members": [
+        "Daniels and Sons",
+        "Davila and Sons",
+        "Davis and Sons",
+        "Diaz and Sons",
+        "Jarvis and Sons",
+        "Medina and Sons",
+        "Mejia and Sons"
+      ],
+      "normalized_names": {
+        "Medina and Sons": "medina and sons",
+        "Davis and Sons": "davis and sons",
+        "Diaz and Sons": "diaz and sons",
+        "Mejia and Sons": "mejia and sons",
+        "Jarvis and Sons": "jarvis and sons",
+        "Daniels and Sons": "daniels and sons",
+        "Davila and Sons": "davila and sons"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Bartlett Group",
+      "member_count": 7,
+      "members": [
+        "Banks Group",
+        "Barnes Group",
+        "Barnett Group",
+        "Barrett Group",
+        "Bartlett Group",
+        "Bates Group",
+        "Burnett Group"
+      ],
+      "normalized_names": {
+        "Barnes Group": "barnes group",
+        "Bates Group": "bates group",
+        "Bartlett Group": "bartlett group",
+        "Barnett Group": "barnett group",
+        "Barrett Group": "barrett group",
+        "Burnett Group": "burnett group",
+        "Banks Group": "banks group"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Watson-Anderson",
+      "member_count": 7,
+      "members": [
+        "Anderson-Dawson",
+        "Anderson-Wilson",
+        "Nelson-Wilson",
+        "Olson-Anderson",
+        "Walton and Sons",
+        "Walton-Anderson",
+        "Watson-Anderson"
+      ],
+      "normalized_names": {
+        "Nelson-Wilson": "nelson wilson",
+        "Watson-Anderson": "watson anderson",
+        "Anderson-Wilson": "anderson wilson",
+        "Walton and Sons": "walton and sons",
+        "Anderson-Dawson": "anderson dawson",
+        "Olson-Anderson": "olson anderson",
+        "Walton-Anderson": "walton anderson"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Harvey and Sons",
+      "member_count": 7,
+      "members": [
+        "Chavez and Sons",
+        "Haley and Sons",
+        "Hart and Sons",
+        "Harvey and Sons",
+        "Kelley and Sons",
+        "Reilly and Sons",
+        "Riley and Sons"
+      ],
+      "normalized_names": {
+        "Harvey and Sons": "harvey and sons",
+        "Reilly and Sons": "reilly and sons",
+        "Chavez and Sons": "chavez and sons",
+        "Kelley and Sons": "kelley and sons",
+        "Riley and Sons": "riley and sons",
+        "Hart and Sons": "hart and sons",
+        "Haley and Sons": "haley and sons"
+      },
+      "types": [
+        "Unknown Org"
+      ],
+      "countries": [
+        null
+      ]
+    },
+    {
+      "canonical_id": "Anderson, Johnson and Sanchez",
+      "member_count": 7,
+      "members": [
+        "Anderson, Johnson and Jones",
+        "Anderson, Johnson and Rice",
+        "Anderson, Johnson and Sanchez",
+        "Johnson, Jones and James",
+        "Johnston, Evans and Jones",
+        "Neal, Johnson and James",
+        "Payne, Johnson and Anderson"
+      ],
+      "normalized_names": {
+        "Anderson, Johnson and Jones": "anderson johnson and jones",
+        "Anderson, Johnson and Sanchez": "anderson johnson and sanchez",
+        "Johnston, Evans and Jones": "johnston evans and jones",
+        "Johnson, Jones and James": "johnson jones and james",
+        "Neal, Johnson and James": "neal johnson and james",
+        "Anderson, Johnson and Rice": "anderson johnson and rice",
+        "Payne, Johnson and Anderson": "payne johnson and anderson"
+      },
+      "types": [
+        "Unknown Org"
+      ],
+      "countries": [
+        null
+      ]
+    },
+    {
+      "canonical_id": "Arunachal Pradesh s Limited Liability Company",
+      "member_count": 6,
+      "members": [
+        "Arunachal Pradesh s AB",
+        "Arunachal Pradesh s Hijiki",
+        "Arunachal Pradesh s Limited Liability Company",
+        "Arunachal Pradesh s Ltd",
+        "Arunachal Pradesh s Oyj",
+        "Arunachal Pradesh s Plc"
+      ],
+      "normalized_names": {
+        "Arunachal Pradesh s Oyj": "arunachal pradesh s oyj",
+        "Arunachal Pradesh s Plc": "arunachal pradesh s",
+        "Arunachal Pradesh s Hijiki": "arunachal pradesh s hijiki",
+        "Arunachal Pradesh s Limited Liability Company": "arunachal pradesh s",
+        "Arunachal Pradesh s Ltd": "arunachal pradesh s",
+        "Arunachal Pradesh s AB": "arunachal pradesh s"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Marebak",
+        "Nalakond",
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Johnston LLC",
+      "member_count": 6,
+      "members": [
+        "Johnson Inc",
+        "Johnson LLC",
+        "Johnson Ltd",
+        "Johnson PLC",
+        "Johnston Inc",
+        "Johnston LLC"
+      ],
+      "normalized_names": {
+        "Johnson PLC": "johnson",
+        "Johnson Inc": "johnson",
+        "Johnson Ltd": "johnson",
+        "Johnston LLC": "johnston",
+        "Johnson LLC": "johnson",
+        "Johnston Inc": "johnston"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Flores and Sons",
+      "member_count": 6,
+      "members": [
+        "Cox and Sons",
+        "Flores and Sons",
+        "Ford and Sons",
+        "Fox and Sons",
+        "Frey and Sons",
+        "Howard and Sons"
+      ],
+      "normalized_names": {
+        "Cox and Sons": "cox and sons",
+        "Ford and Sons": "ford and sons",
+        "Frey and Sons": "frey and sons",
+        "Flores and Sons": "flores and sons",
+        "Howard and Sons": "howard and sons",
+        "Fox and Sons": "fox and sons"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Océano del Este Ltd. Corporation",
+      "member_count": 6,
+      "members": [
+        "Océano del Este Co",
+        "Océano del Este Corp",
+        "Océano del Este Corporation",
+        "Océano del Este Eel",
+        "Océano del Este Ltd. Corporation",
+        "Océano del Este ОАО"
+      ],
+      "normalized_names": {
+        "Océano del Este ОАО": "océano del este оао",
+        "Océano del Este Corporation": "océano del este",
+        "Océano del Este Co": "océano del este",
+        "Océano del Este Eel": "océano del este eel",
+        "Océano del Este Ltd. Corporation": "océano del este",
+        "Océano del Este Corp": "océano del este"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Coralmarica",
+        "Marebak",
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Isla del Este GmbH & Co. KG Line",
+      "member_count": 6,
+      "members": [
+        "Isla del Este GmbH & Co. KG",
+        "Isla del Este GmbH & Co. KG Line",
+        "Isla del Este Ltd",
+        "Ola del Este Kga",
+        "Ola del Este LLC",
+        "Ola del Este Pic"
+      ],
+      "normalized_names": {
+        "Isla del Este Ltd": "isla del este",
+        "Isla del Este GmbH & Co. KG Line": "isla del este kg line",
+        "Ola del Este Kga": "ola del este kga",
+        "Isla del Este GmbH & Co. KG": "isla del este kg",
+        "Ola del Este Pic": "ola del este pic",
+        "Ola del Este LLC": "ola del este"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "The Salted Pearl Ltd. Corporation",
+      "member_count": 6,
+      "members": [
+        "The Salted Pearl Co",
+        "The Salted Pearl Ltd. Corporation",
+        "The Salty Pearl A/S",
+        "The Salty Pearl Buoy",
+        "The Salty Pearl Corporation",
+        "The Salty Pearl GmbH"
+      ],
+      "normalized_names": {
+        "The Salty Pearl GmbH": "the salty pearl",
+        "The Salted Pearl Ltd. Corporation": "the salted pearl",
+        "The Salted Pearl Co": "the salted pearl",
+        "The Salty Pearl Buoy": "the salty pearl buoy",
+        "The Salty Pearl Corporation": "the salty pearl",
+        "The Salty Pearl A/S": "the salty pearl a s"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Mar del Golfo OJSC",
+      "member_count": 6,
+      "members": [
+        "Mar del Golfo AB",
+        "Mar del Golfo Corp",
+        "Mar del Golfo LLC",
+        "Mar del Golfo Ltd",
+        "Mar del Golfo OJSC",
+        "Mar del Golfo Sp"
+      ],
+      "normalized_names": {
+        "Mar del Golfo OJSC": "mar del golfo ojsc",
+        "Mar del Golfo Corp": "mar del golfo",
+        "Mar del Golfo Ltd": "mar del golfo",
+        "Mar del Golfo Sp": "mar del golfo sp",
+        "Mar del Golfo LLC": "mar del golfo",
+        "Mar del Golfo AB": "mar del golfo"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Isla del Mar Oyj",
+      "member_count": 6,
+      "members": [
+        "Isla del Mar A/S",
+        "Isla del Mar Co",
+        "Isla del Mar Kga",
+        "Isla del Mar LLC",
+        "Isla del Mar Oyj",
+        "Isla del Mar Sp"
+      ],
+      "normalized_names": {
+        "Isla del Mar Oyj": "isla del mar oyj",
+        "Isla del Mar Kga": "isla del mar kga",
+        "Isla del Mar LLC": "isla del mar",
+        "Isla del Mar A/S": "isla del mar a s",
+        "Isla del Mar Sp": "isla del mar sp",
+        "Isla del Mar Co": "isla del mar"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Harris and Sons",
+      "member_count": 6,
+      "members": [
+        "Carr and Sons",
+        "Carter and Sons",
+        "Clark and Sons",
+        "Harris and Sons",
+        "Morris and Sons",
+        "Porter and Sons"
+      ],
+      "normalized_names": {
+        "Harris and Sons": "harris and sons",
+        "Carr and Sons": "carr and sons",
+        "Porter and Sons": "porter and sons",
+        "Carter and Sons": "carter and sons",
+        "Clark and Sons": "clark and sons",
+        "Morris and Sons": "morris and sons"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Norwegian King Crab Ltd. Corporation",
+      "member_count": 6,
+      "members": [
+        "Norwegian King Crab -",
+        "Norwegian King Crab BV",
+        "Norwegian King Crab Kga",
+        "Norwegian King Crab Ltd",
+        "Norwegian King Crab Ltd. Corporation",
+        "Norwegian King Crab S.p.A."
+      ],
+      "normalized_names": {
+        "Norwegian King Crab Ltd. Corporation": "norwegian king crab",
+        "Norwegian King Crab Ltd": "norwegian king crab",
+        "Norwegian King Crab S.p.A.": "norwegian king crab s p a",
+        "Norwegian King Crab Kga": "norwegian king crab kga",
+        "Norwegian King Crab -": "norwegian king crab",
+        "Norwegian King Crab BV": "norwegian king crab"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Thomas, Cortez and Williams",
+      "member_count": 6,
+      "members": [
+        "Jones, Williams and Cortez",
+        "Perez, Thomas and Williams",
+        "Rosales, Williams and Perez",
+        "Thomas, Cortez and Williams",
+        "Thomas, Willis and Lopez",
+        "Willis, Flores and Thomas"
+      ],
+      "normalized_names": {
+        "Willis, Flores and Thomas": "willis flores and thomas",
+        "Thomas, Cortez and Williams": "thomas cortez and williams",
+        "Perez, Thomas and Williams": "perez thomas and williams",
+        "Jones, Williams and Cortez": "jones williams and cortez",
+        "Thomas, Willis and Lopez": "thomas willis and lopez",
+        "Rosales, Williams and Perez": "rosales williams and perez"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Blackburn, Williams and Smith",
+      "member_count": 6,
+      "members": [
+        "Blackburn, Williams and Smith",
+        "Brooks, Williams and Smith",
+        "Ross, Smith and Williams",
+        "Smith, Williams and Ramos",
+        "Williams, Smith and Burton",
+        "Williams, Smith and Garcia"
+      ],
+      "normalized_names": {
+        "Blackburn, Williams and Smith": "blackburn williams and smith",
+        "Smith, Williams and Ramos": "smith williams and ramos",
+        "Ross, Smith and Williams": "ross smith and williams",
+        "Williams, Smith and Burton": "williams smith and burton",
+        "Williams, Smith and Garcia": "williams smith and garcia",
+        "Brooks, Williams and Smith": "brooks williams and smith"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Bowen Ltd",
+      "member_count": 6,
+      "members": [
+        "Bowen Inc",
+        "Bowen Ltd",
+        "Bowen PLC",
+        "Owen Inc",
+        "Owens LLC",
+        "Owens PLC"
+      ],
+      "normalized_names": {
+        "Bowen Ltd": "bowen",
+        "Owens LLC": "owens",
+        "Owens PLC": "owens",
+        "Owen Inc": "owen",
+        "Bowen Inc": "bowen",
+        "Bowen PLC": "bowen"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Gonzales PLC",
+      "member_count": 6,
+      "members": [
+        "Gonzales Inc",
+        "Gonzales LLC",
+        "Gonzales Ltd",
+        "Gonzales PLC",
+        "Gonzalez Inc",
+        "Gonzalez Ltd"
+      ],
+      "normalized_names": {
+        "Gonzales PLC": "gonzales",
+        "Gonzalez Ltd": "gonzalez",
+        "Gonzalez Inc": "gonzalez",
+        "Gonzales Inc": "gonzales",
+        "Gonzales Ltd": "gonzales",
+        "Gonzales LLC": "gonzales"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Williams-Guerra",
+      "member_count": 6,
+      "members": [
+        "Williams-Gray",
+        "Williams-Guerra",
+        "Williams-Mayo",
+        "Williams-Mays",
+        "Williams-Murray",
+        "Williams-Taylor"
+      ],
+      "normalized_names": {
+        "Williams-Guerra": "williams guerra",
+        "Williams-Mayo": "williams mayo",
+        "Williams-Taylor": "williams taylor",
+        "Williams-Mays": "williams mays",
+        "Williams-Gray": "williams gray",
+        "Williams-Murray": "williams murray"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Wilson-Hernandez",
+      "member_count": 6,
+      "members": [
+        "Hernandez-Kramer",
+        "Hernandez-Neal",
+        "Hernandez-Nelson",
+        "Kane-Hernandez",
+        "Pineda-Hernandez",
+        "Wilson-Hernandez"
+      ],
+      "normalized_names": {
+        "Wilson-Hernandez": "wilson hernandez",
+        "Hernandez-Kramer": "hernandez kramer",
+        "Kane-Hernandez": "kane hernandez",
+        "Hernandez-Neal": "hernandez neal",
+        "Pineda-Hernandez": "pineda hernandez",
+        "Hernandez-Nelson": "hernandez nelson"
+      },
+      "types": [
+        "Beneficial Owner"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Mcknight, Garcia and Taylor",
+      "member_count": 6,
+      "members": [
+        "Garcia, Smith and Walker",
+        "Mcknight, Garcia and Taylor",
+        "Smith, Lucero and Walker",
+        "Smith, Rios and Walker",
+        "Smith, Walker and Cook",
+        "Taylor, Smith and Garcia"
+      ],
+      "normalized_names": {
+        "Taylor, Smith and Garcia": "taylor smith and garcia",
+        "Smith, Rios and Walker": "smith rios and walker",
+        "Mcknight, Garcia and Taylor": "mcknight garcia and taylor",
+        "Smith, Walker and Cook": "smith walker and cook",
+        "Smith, Lucero and Walker": "smith lucero and walker",
+        "Garcia, Smith and Walker": "garcia smith and walker"
+      },
+      "types": [
+        "Unknown Org"
+      ],
+      "countries": [
+        null
+      ]
+    },
+    {
+      "canonical_id": "Smith, Herrera and Johnson",
+      "member_count": 6,
+      "members": [
+        "Gray, Smith and Johnson",
+        "Herman, Smith and Johnson",
+        "Johnson, Smith and Baker",
+        "Miller, Johnson and Baker",
+        "Smith, Herrera and Johnson",
+        "Smith, Johnson and Hogan"
+      ],
+      "normalized_names": {
+        "Smith, Herrera and Johnson": "smith herrera and johnson",
+        "Herman, Smith and Johnson": "herman smith and johnson",
+        "Miller, Johnson and Baker": "miller johnson and baker",
+        "Johnson, Smith and Baker": "johnson smith and baker",
+        "Gray, Smith and Johnson": "gray smith and johnson",
+        "Smith, Johnson and Hogan": "smith johnson and hogan"
+      },
+      "types": [
+        "Unknown Org"
+      ],
+      "countries": [
+        null
+      ]
+    },
+    {
+      "canonical_id": "Smith-Barrera",
+      "member_count": 6,
+      "members": [
+        "Barker-Smith",
+        "Burke-Smith",
+        "Park-Smith",
+        "Smith-Barrera",
+        "Smith-Park",
+        "Smith-Parker"
+      ],
+      "normalized_names": {
+        "Park-Smith": "park smith",
+        "Barker-Smith": "barker smith",
+        "Smith-Barrera": "smith barrera",
+        "Smith-Park": "smith park",
+        "Burke-Smith": "burke smith",
+        "Smith-Parker": "smith parker"
+      },
+      "types": [
+        "Unknown Org"
+      ],
+      "countries": [
+        null
+      ]
+    },
+    {
+      "canonical_id": "Harris Inc",
+      "member_count": 5,
+      "members": [
+        "Harris Inc",
+        "Harris LLC",
+        "Harris PLC",
+        "Harrison Inc",
+        "Harrison PLC"
+      ],
+      "normalized_names": {
+        "Harris Inc": "harris",
+        "Harris PLC": "harris",
+        "Harris LLC": "harris",
+        "Harrison Inc": "harrison",
+        "Harrison PLC": "harrison"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Robertson Inc",
+      "member_count": 5,
+      "members": [
+        "Roberts Inc",
+        "Roberts LLC",
+        "Roberts Ltd",
+        "Robertson Inc",
+        "Robertson PLC"
+      ],
+      "normalized_names": {
+        "Roberts Ltd": "roberts",
+        "Roberts Inc": "roberts",
+        "Robertson Inc": "robertson",
+        "Robertson PLC": "robertson",
+        "Roberts LLC": "roberts"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "ZH"
+      ]
+    },
+    {
+      "canonical_id": "Náutica del Sol AG",
+      "member_count": 5,
+      "members": [
+        "Náutica del Sol AG",
+        "Náutica del Sol Corp",
+        "Náutica del Sol LC",
+        "Náutica del Sol OJSC",
+        "Náutica del Sol SE"
+      ],
+      "normalized_names": {
+        "Náutica del Sol SE": "náutica del sol se",
+        "Náutica del Sol AG": "náutica del sol",
+        "Náutica del Sol LC": "náutica del sol lc",
+        "Náutica del Sol Corp": "náutica del sol",
+        "Náutica del Sol OJSC": "náutica del sol ojsc"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Marebak",
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Barco de Plata Inc & Son's",
+      "member_count": 5,
+      "members": [
+        "Barco de Plata AB",
+        "Barco de Plata Inc & Son's",
+        "Barco de Plata NV",
+        "Barco de Plata SE",
+        "Barco de Plata Sagl"
+      ],
+      "normalized_names": {
+        "Barco de Plata Sagl": "barco de plata sagl",
+        "Barco de Plata SE": "barco de plata se",
+        "Barco de Plata NV": "barco de plata",
+        "Barco de Plata Inc & Son's": "barco de plata son s",
+        "Barco de Plata AB": "barco de plata"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Oceanus"
+      ]
+    },
+    {
+      "canonical_id": "Mar de Estrellas Incorporated",
+      "member_count": 5,
+      "members": [
+        "Estrella del Mar BV",
+        "Estrella del Mar Ltd",
+        "Estrella del Mar Pic",
+        "Mar de Estrellas Incorporated",
+        "Mar del Este AG"
+      ],
+      "normalized_names": {
+        "Estrella del Mar Pic": "estrella del mar pic",
+        "Mar del Este AG": "mar del este",
+        "Mar de Estrellas Incorporated": "mar de estrellas",
+        "Estrella del Mar Ltd": "estrella del mar",
+        "Estrella del Mar BV": "estrella del mar"
+      },
+      "types": [
+        "Company"
+      ],
+      "countries": [
+        "Puerto Sol",
+        "Marebak"
+      ]
+    }
+  ]
+}
